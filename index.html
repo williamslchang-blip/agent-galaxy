@@ -792,7 +792,14 @@
       };
 
       // Classify any GitHub repo (current or future!) into one of the 4 Spiral Arms
+      // 已知專案直接指定旋臂：旅遊收藏簡介含「三鐵」會被三鐵規則誤攔、旅遊碳排研究含「旅遊」會被旅遊規則誤攔，關鍵字順序救不了，改用指定表；新專案仍走下方關鍵字規則
+      const ARM_OVERRIDES = {
+        "travel-collection": "travel",
+        "US-Tourism-CO2-Wavelet": "research"
+      };
+
       function classifyRepoArm(repo) {
+        if (ARM_OVERRIDES[repo.name]) return ARM_OVERRIDES[repo.name];
         const text = `${repo.name} ${repo.description || ""}`.toLowerCase();
         if (/ironman|triathlon|^tp-|pace atlas|三鐵|鐵人/.test(text)) return "triathlon";
         if (/travel|hanoi|trip|camp|旅遊|河內|露營/.test(text)) return "travel";
