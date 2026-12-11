@@ -496,7 +496,7 @@
         <div id="pane-catalog" class="tab-pane">
           <div class="card" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.3);">
             <div style="font-size:12px;line-height:1.55;color:#cbd5e1;">
-              ✨ <strong>自動擴充銀河</strong>：每次同步都會直接向 GitHub 掃描 <span class="code-chip">williamslchang-blip</span> 全部公開專案，未來建立新專案時會<strong>自動長在對應旋臂上</strong>，免改程式碼！
+              ✨ <strong>自動擴充銀河</strong>：每次同步都會直接向 GitHub 掃描 <span class="code-chip">williamslchang-blip</span> 全部公開專案，未來建立新專案時會<strong>自動歸入對應銀河</strong>，免改程式碼！
             </div>
           </div>
           <div id="catalogList" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -536,12 +536,12 @@
         <div id="pane-rules" class="tab-pane">
           <div class="card" style="border-color:rgba(129,140,248,0.45);">
             <div class="card-header">
-              <div class="card-title">🔒 Master Portal 旋臂隔離原則</div>
-              <span class="tag edu">僅教學旋臂納入</span>
+              <div class="card-title">🔒 Master Portal 銀河隔離原則</div>
+              <span class="tag edu">僅教學銀河納入</span>
             </div>
             <ul class="bullet-list">
-              <li><strong>🎓 教學旋臂專案</strong>（學期課程、教學簡報、財務個案、模擬器、碩專班論文）push 後，主動詢問並同步整合至 <span class="code-chip">master-portal</span>。</li>
-              <li><strong>🏊 三鐵旋臂</strong>（如 <span class="code-chip">tp-ironman-dashboard</span>）與 <strong>✈️ 旅遊旋臂</strong>（如 <span class="code-chip">travel-collection</span>、<span class="code-chip">hanoi-travel-guide</span>）皆屬個人生活專案，<strong>不整合進 Master Portal、不跳整合提醒</strong>。</li>
+              <li><strong>🎓 教學銀河專案</strong>（學期課程、教學簡報、財務個案、模擬器、碩專班論文）push 後，主動詢問並同步整合至 <span class="code-chip">master-portal</span>。</li>
+              <li><strong>🏊 三鐵銀河</strong>（如 <span class="code-chip">tp-ironman-dashboard</span>）與 <strong>✈️ 旅遊銀河</strong>（如 <span class="code-chip">travel-collection</span>、<span class="code-chip">hanoi-travel-guide</span>）皆屬個人生活專案，<strong>不整合進 Master Portal、不跳整合提醒</strong>。</li>
             </ul>
           </div>
 
@@ -552,7 +552,7 @@
             <ul class="bullet-list">
               <li><strong>🪐 本機 Antigravity</strong>：總指揮旗艦，主導教學／旅遊／研究等網站開發、Master Portal 整合、GitHub Actions／Pages 基礎建設修復。</li>
               <li><strong>🛰️ 本地端 Codex</strong>：緊密繞行 Antigravity 的獨立審查衛星；所有<strong>🔬 學術研究任務</strong>必自動呼叫協同審查，重大工程修復亦雙邊把關。</li>
-              <li><strong>🌸 網頁版 Muse（點點）</strong>：專責<strong>🏊 三鐵旋臂</strong>日常營運（TrainingPeaks 實測擷取、每週鐵人新知結論），推送前必先 <span class="code-chip">git pull --rebase origin main</span>。</li>
+              <li><strong>🌸 網頁版 Muse（點點）</strong>：專責<strong>🏊 三鐵銀河</strong>日常營運（TrainingPeaks 實測擷取、每週鐵人新知結論），推送前必先 <span class="code-chip">git pull --rebase origin main</span>。</li>
             </ul>
           </div>
 
@@ -561,10 +561,10 @@
               <div class="card-title">✨ 未來新專案如何自動歸隊？</div>
             </div>
             <ul class="bullet-list">
-              <li>專案名／簡介含 <span class="code-chip">ironman / tri / tp-</span> → 自動掛入 <strong>🏊 三鐵旋臂</strong></li>
-              <li>含 <span class="code-chip">master-portal / 11501 / 11502 / case / climate</span> → 自動掛入 <strong>🎓 教學旋臂</strong></li>
-              <li>含 <span class="code-chip">travel / hanoi / trip / camp / 旅遊</span> → 自動掛入 <strong>✈️ 旅遊旋臂</strong></li>
-              <li>其餘（研究、投資、新實驗專案）→ 自動掛入 <strong>🔬 研究與探索旋臂</strong></li>
+              <li>專案名／簡介含 <span class="code-chip">ironman / tri / tp-</span> → 自動歸入 <strong>🏊 三鐵銀河</strong></li>
+              <li>含 <span class="code-chip">master-portal / 11501 / 11502 / case / climate</span> → 自動歸入 <strong>🎓 教學銀河</strong></li>
+              <li>含 <span class="code-chip">travel / hanoi / trip / camp / 旅遊</span> → 自動歸入 <strong>✈️ 旅遊銀河</strong></li>
+              <li>其餘（研究、投資、本機研究星團、新實驗專案）→ 自動歸入 <strong>🔬 研究銀河</strong></li>
             </ul>
           </div>
         </div>
@@ -600,7 +600,7 @@
           spinSpeed: 0.05,
           coreRepo: "tp-ironman-dashboard",
           agentOwner: "網頁版 Muse（點點）主理 ＋ GitHub Actions 自動化（本機支援基建）",
-          portalRule: "🔒 個人訓練旋臂（不併入 Master Portal）"
+          portalRule: "🔒 個人訓練銀河（不併入 Master Portal）"
         },
         teaching: {
           id: "teaching",
@@ -614,7 +614,7 @@
           spinSpeed: -0.038,
           coreRepo: "master-portal",
           agentOwner: "本機 Antigravity 主導開發並同步登錄 Master Portal",
-          portalRule: "✅ 教學旋臂（上傳後自動整合進 Master Portal）"
+          portalRule: "✅ 教學銀河（上傳後自動整合進 Master Portal）"
         },
         travel: {
           id: "travel",
@@ -628,7 +628,7 @@
           spinSpeed: 0.055,
           coreRepo: "travel-collection",
           agentOwner: "本機 Antigravity ／ 網頁版 Muse 協助打造個人旅遊網站",
-          portalRule: "🔒 個人生活旋臂（不併入 Master Portal）"
+          portalRule: "🔒 個人生活銀河（不併入 Master Portal）"
         },
         research: {
           id: "research",
@@ -648,6 +648,46 @@
 
       // Primary flagship hubs whose GitHub Actions we monitor every refresh
       const MONITORED_REPOS = ["tp-ironman-dashboard", "master-portal", "travel-collection"];
+
+      // Local Desktop Research Clusters integrated into the Research Galaxy (🔬 學術研究與探索銀河)
+      const LOCAL_CLUSTERS = [
+        {
+          id: "local:finance-research",
+          armKey: "research",
+          short: "💰 財金類研究主題",
+          name: "本機研究星團：財金類研究主題",
+          role: "2025–2026 五大財金期刊（1,142 篇）主題分析、資本資產定價專題與可持續研究方向",
+          localPath: "C:\\Users\\User\\Desktop\\財金類研究主題",
+          updatedAt: "2026-12-05T10:02:15Z",
+          color: "#e879f9",
+          autoSchedule: null,
+          onlineUrl: null,
+          files: [
+            "2025-2026_五大財金期刊論文總表_1142篇.xlsx",
+            "2025-2026_國際五大財金期刊研究主題分析與建議.docx",
+            "2025-2026_資本資產定價專題整理與可持續研究方向.docx"
+          ]
+        },
+        {
+          id: "local:tourism-research",
+          armKey: "research",
+          short: "🌴 觀光旅遊類研究主題",
+          name: "雲端月更＋桌面同步星團：觀光旅遊類研究主題",
+          role: "2025–2026 七大觀光餐旅期刊（2,386 篇）主題趨勢、次級資料議題與跨領域概念結合圖譜",
+          localPath: "C:\\Users\\User\\Desktop\\觀光旅遊類研究主題",
+          updatedAt: "2026-12-07T02:02:01Z",
+          color: "#d8b4fe",
+          autoSchedule: "🔄 每月底 23:00（master-portal Actions monthly-journal-sync.yml 抓 Crossref 七大期刊重建圖譜）→ 次月 1 號 09:00（Windows 排程 MasterPortal-TourismResearch-DesktopSync 自動同步回桌面）",
+          onlineUrl: "https://williamslchang-blip.github.io/master-portal/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6/%E8%A7%80%E5%85%89%E6%97%85%E9%81%8A%E9%A1%9E%E7%A0%94%E7%A9%B6%E4%B8%BB%E9%A1%8C/",
+          files: [
+            "2025-2026_七大觀光餐旅期刊論文總表_2386篇.xlsx / 七大觀光餐旅期刊論文總表_最新.xlsx",
+            "2025-2026_國際七大觀光餐旅期刊研究主題分析與建議.docx",
+            "2025-2026_觀光餐旅次級資料研究類別與議題整理.docx",
+            "2025-2026_觀光餐旅研究概念分配結合圖譜.html（線上互動圖譜同步）",
+            "圖1 概念分配網絡圖.png ／ 圖2 領域×概念×實證方法熱力矩陣.png"
+          ]
+        }
+      ];
 
       // Fallback catalog (so even 100% offline, all 11 real repos render immediately!)
       const FALLBACK_REPOS = [
@@ -680,14 +720,14 @@
           angle: 0,
           env: "GitHub 帳號 williamslchang-blip（自動掃描所有公開專案）",
           perms: "所有代理人的共享真相來源與總控制中樞",
-          comms: "三大核心代理人繞行銀心，分別伸展到四條旋臂服務不同領域專案",
+          comms: "三大核心代理人繞行銀心，分別服務四大獨立銀河的不同領域專案",
           owns: [
-            "🏊 三鐵運動旋臂（tp-ironman-dashboard、ironman-course-predictor…）",
-            "🎓 商管教學旋臂（master-portal、11501 課程、財務個案模擬器…）",
-            "✈️ 旅遊與生活旋臂（travel-collection 旅遊收藏、hanoi-travel-guide…）",
-            "🔬 學術研究與探索旋臂（US-Tourism-CO2-Wavelet、stock-investment-analysis 及未來新專案）"
+            "🏊 三鐵運動銀河（tp-ironman-dashboard、ironman-course-predictor…）",
+            "🎓 商管教學銀河（master-portal、11501 課程、財務個案模擬器…）",
+            "✈️ 旅遊與生活銀河（travel-collection 旅遊收藏、hanoi-travel-guide…）",
+            "🔬 學術研究與探索銀河（US-Tourism-CO2-Wavelet、財金／觀光研究星團、stock-investment-analysis 及未來新專案）"
           ],
-          note: "採用銀河系設計後，以後您在 GitHub 每新增一個專案，按下「⟳ 同步銀河」就會自動長在對應旋臂上！"
+          note: "四大獨立銀河架構：以後您在 GitHub 每新增一個專案，按下「⟳ 同步銀河」就會自動歸入對應銀河！"
         },
         antigravity: {
           id: "antigravity",
@@ -948,10 +988,13 @@
           cam: "research",
           steps: [
             {
-              title: "1/4 啟動學術研究任務（自動觸發 Codex 規範）",
-              desc: "【🔬 研究旋臂】進行假說建構、計量模型、實證分析或 R&R 時，Antigravity 主動啟動本地 Codex 協同流程。",
-              beams: [{ from: "repo:US-Tourism-CO2-Wavelet", to: "antigravity", color: "#c084fc" }],
-              focus: "repo:US-Tourism-CO2-Wavelet"
+              title: "1/4 啟動學術研究任務（財金／觀光研究星團）",
+              desc: "【🔬 研究銀河】針對「財金類研究主題（1,142 篇）」或「觀光旅遊類研究主題（2,386 篇，具月底自動更新鏈）」進行假說建構、計量模型或 R&R 時，自動啟動 Codex 協同規範。",
+              beams: [
+                { from: "local:finance-research", to: "antigravity", color: "#e879f9" },
+                { from: "local:tourism-research", to: "antigravity", color: "#c084fc" }
+              ],
+              focus: "local:tourism-research"
             },
             {
               title: "2/4 建立 UTF-8 研究簡報並呼叫衛星 Codex",
@@ -966,13 +1009,13 @@
               focus: "antigravity"
             },
             {
-              title: "4/4 整併雙邊共識與分歧供您決策推進",
-              desc: "形成可落地之研究方案；若屬碩專班論文教學成果，可再串接至教學旋臂 Master Portal。",
+              title: "4/4 整併雙邊方案＋觀光研究月更自動同步桌面",
+              desc: "觀光類研究每月底 23:00 由 master-portal Actions 自動抓取 7 大期刊重建圖譜，次月 1 號 09:00 由 Windows 排程同步回桌面資料夾。",
               beams: [
-                { from: "antigravity", to: "repo:US-Tourism-CO2-Wavelet", color: "#c084fc" },
-                { from: "antigravity", to: "repo:master-portal", color: "#818cf8", dashed: true }
+                { from: "actions_hub", to: "local:tourism-research", color: "#34d399" },
+                { from: "antigravity", to: "local:finance-research", color: "#e879f9" }
               ],
-              focus: "antigravity"
+              focus: "local:finance-research"
             }
           ]
         }
@@ -1064,14 +1107,15 @@
         return ARMS[armKey].coreRepo === name;
       }
 
-      // Build each domain's own spiral galaxy: flagship repo as the glowing core,
-      // remaining repos as stars along that galaxy's logarithmic spiral arms.
+      // Build each domain's own independent galaxy: flagship repo as the glowing core,
+      // remaining repos + local Desktop research clusters orbiting evenly around that galaxy.
       function buildRepoNodes(repoList) {
-        state.repos = repoList;
+        const filtered = repoList.filter((r) => r.name !== "agent-galaxy");
+        state.repos = filtered;
         state.repoNodes = {};
         const byArm = { triathlon: [], teaching: [], travel: [], research: [] };
 
-        repoList.forEach((r) => {
+        filtered.forEach((r) => {
           const armKey = classifyRepoArm(r);
           byArm[armKey].push(r);
         });
@@ -1086,13 +1130,16 @@
             return new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0);
           });
 
-          let armIdx = 0;
+          const localForArm = LOCAL_CLUSTERS.filter((lc) => lc.armKey === armKey);
+          const satelliteTotal = list.filter((r) => !isCoreRepo(armKey, r.name)).length + localForArm.length;
+          let satIdx = 0;
+
           list.forEach((repo) => {
             const core = isCoreRepo(armKey, repo.name);
             const hub = isHubRepo(repo.name);
-            // 旗艦銀核固定在銀河中心；其餘恆星沿本銀河的對數旋臂向外排布
-            const r = core ? 0 : 78 + armIdx * 54;
-            if (!core) armIdx++;
+            const r = core ? 0 : 96 + (satIdx % 2) * 48 + Math.floor(satIdx / 2) * 28;
+            const theta = core ? arm.baseAngle : arm.baseAngle + (satIdx * (Math.PI * 2)) / Math.max(1, satelliteTotal);
+            if (!core) satIdx++;
             const id = `repo:${repo.name}`;
             const friendlyTitle = getFriendlyRepoShort(repo.name);
             state.repoNodes[id] = {
@@ -1109,8 +1156,32 @@
               glow: arm.glow,
               radius: core ? 21 : hub ? 18 : 12.5,
               spiralR: r,
-              spiralTheta: spiralAngle(arm.baseAngle, r),
+              spiralTheta: theta,
               pagesUrl: repo.has_pages !== false ? `https://${OWNER}.github.io/${repo.name}/` : null
+            };
+          });
+
+          // Place local Desktop research clusters neatly into their galaxy orbit
+          localForArm.forEach((lc) => {
+            const r = 96 + (satIdx % 2) * 48 + Math.floor(satIdx / 2) * 28;
+            const theta = arm.baseAngle + (satIdx * (Math.PI * 2)) / Math.max(1, satelliteTotal);
+            satIdx++;
+            state.repoNodes[lc.id] = {
+              id: lc.id,
+              kind: "local",
+              armKey,
+              local: lc,
+              isHub: false,
+              isCore: false,
+              isLocal: true,
+              name: lc.name,
+              short: lc.short,
+              role: lc.role,
+              color: lc.color,
+              glow: arm.glow,
+              radius: 15,
+              spiralR: r,
+              spiralTheta: theta
             };
           });
         });
@@ -1196,6 +1267,55 @@
       function renderInspector() {
         const n = getNodeById(state.selectedId);
         if (!n) return;
+
+        if (n.kind === "local") {
+          const arm = ARMS[n.armKey];
+          const lc = n.local;
+          inspectorEl.innerHTML = `
+            <div class="card" style="border-color:${n.color}77;">
+              <div class="card-header">
+                <div class="card-title">
+                  <span style="width:11px;height:11px;border-radius:50%;background:${n.color};box-shadow:0 0 10px ${n.color};display:inline-block;"></span>
+                  ${lc.short}
+                </div>
+                <span class="tag research">${lc.autoSchedule ? "🔄 自動月更＋本機" : "💻 本機研究星團"}</span>
+              </div>
+              <div style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:10px;">${lc.role}</div>
+              <div class="kv-list">
+                <div class="kv-row"><div class="kv-key">桌面路徑</div><div class="kv-val"><span class="code-chip">${lc.localPath}</span></div></div>
+                <div class="kv-row"><div class="kv-key">最近更新</div><div class="kv-val">${fmtTaipei(lc.updatedAt)}（${relativeTime(lc.updatedAt)}）</div></div>
+                <div class="kv-row"><div class="kv-key">自動排程</div><div class="kv-val" style="color:${lc.autoSchedule ? "#6ee7b7" : "var(--muted)"};">${lc.autoSchedule || "目前為手動更新（無定時排程）"}</div></div>
+                <div class="kv-row"><div class="kv-key">協同團隊</div><div class="kv-val">${arm.agentOwner}</div></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                <button class="btn" id="btnCopyLocalPath" style="font-size:11.5px;padding:4px 9px;">📋 複製本機路徑</button>
+                ${lc.onlineUrl ? `<a class="btn edu active" href="${lc.onlineUrl}" target="_blank" rel="noopener" style="font-size:11.5px;padding:4px 9px;text-decoration:none;">🗺️ 開啟線上概念圖譜 ↗</a>` : ""}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📑 收錄研究檔案</div>
+                <span class="tag info">${lc.files.length} 項</span>
+              </div>
+              <ul class="bullet-list">${lc.files.map((f) => `<li>${f}</li>`).join("")}</ul>
+            </div>
+          `;
+
+          const copyBtn = document.getElementById("btnCopyLocalPath");
+          if (copyBtn) {
+            copyBtn.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(lc.localPath);
+                copyBtn.textContent = "✅ 已複製路徑";
+                setTimeout(() => { copyBtn.textContent = "📋 複製本機路徑"; }, 1800);
+              } catch {
+                prompt("請複製本機路徑：", lc.localPath);
+              }
+            });
+          }
+          return;
+        }
 
         if (n.kind === "repo") {
           const arm = ARMS[n.armKey];
@@ -1296,6 +1416,20 @@
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
                 ${nodes.map((n) => {
+                  if (n.kind === "local") {
+                    return `
+                      <div class="feed-item" data-jump-node="${n.id}">
+                        <div class="feed-top">
+                          <span>${n.short} <span class="tag research" style="margin-left:4px;">${n.local.autoSchedule ? "🔄 自動月更" : "💻 本機"}</span></span>
+                          <span class="tag">${relativeTime(n.local.updatedAt)}</span>
+                        </div>
+                        <div class="feed-meta">
+                          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${n.local.localPath}</span>
+                          <span>${fmtTaipei(n.local.updatedAt)}</span>
+                        </div>
+                      </div>
+                    `;
+                  }
                   const st = state.liveRuns[n.repo.name]?.latest ? runStatusTag(state.liveRuns[n.repo.name].latest) : null;
                   return `
                     <div class="feed-item" data-jump-node="${n.id}">
@@ -1420,7 +1554,7 @@
         document.getElementById("metricTri").innerHTML = paint("tp-ironman-dashboard");
         document.getElementById("metricEdu").innerHTML = paint("master-portal");
         document.getElementById("metricTravel").innerHTML = paint("travel-collection");
-        document.getElementById("metricRepoCount").textContent = `${state.repos.length} Repos`;
+        document.getElementById("metricRepoCount").textContent = `${state.repos.length} 雲端 + ${LOCAL_CLUSTERS.length} 本機`;
 
         const runsListEl = document.getElementById("liveRunsList");
         const topRuns = state.allMonitoredRuns.slice(0, 9);
@@ -1770,7 +1904,8 @@
           { from: "antigravity", to: "codex", color: "rgba(167,139,250,0.68)", ambient: true },
           { from: "muse", to: "repo:tp-ironman-dashboard", color: "rgba(251,113,133,0.36)", ambient: true },
           { from: "antigravity", to: "repo:master-portal", color: "rgba(129,140,248,0.36)", ambient: true },
-          { from: "antigravity", to: "repo:travel-collection", color: "rgba(251,146,60,0.34)", ambient: true }
+          { from: "antigravity", to: "repo:travel-collection", color: "rgba(251,146,60,0.34)", ambient: true },
+          { from: "actions_hub", to: "local:tourism-research", color: "rgba(192,132,252,0.34)", ambient: true }
         ];
         MONITORED_REPOS.forEach((r) => {
           if (state.liveRuns[r]?.overall === "err") {
@@ -1912,25 +2047,8 @@
           });
           ctx.restore();
 
-          // 本銀河對數旋臂導引虛線（隨自轉同步）
-          ctx.save();
-          ctx.beginPath();
-          for (let i = 0; i <= 48; i++) {
-            const frac = i / 48;
-            const r = 58 + frac * 178;
-            const theta = spiralAngle(arm.baseAngle, r) + state.galaxySpins[arm.id];
-            const p = tf.toScreen(arm.center.x + Math.cos(theta) * r, arm.center.y + Math.sin(theta) * r);
-            if (i === 0) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
-          }
-          ctx.strokeStyle = arm.color;
-          ctx.globalAlpha = 0.13;
-          ctx.lineWidth = 0.9;
-          ctx.setLineDash([3, 7]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
           // 銀河名牌：朝向星系團外側，避免與銀心重疊
+          ctx.save();
           const outAngle = Math.atan2(arm.center.y - CY, arm.center.x - CX);
           const lp = tf.toScreen(arm.center.x + Math.cos(outAngle) * 272, arm.center.y + Math.sin(outAngle) * 272);
           const fontSize = Math.max(10, 11.5 * Math.min(tf.scale * 1.15, 1.25));
@@ -2055,7 +2173,7 @@
 
           const bodyColor = alertLvl === "err" ? "#ef4444" : n.color;
 
-          // Subtle Saturn-style tilted orbital ring on the 3 Flagship Hub planets
+          // Subtle Saturn-style tilted orbital ring on the Flagship Hub / Core planets
           if (n.isHub || n.isCore) {
             ctx.save();
             ctx.translate(sp.x, sp.y);
@@ -2064,6 +2182,15 @@
             ctx.strokeStyle = `${bodyColor}88`;
             ctx.lineWidth = 1.1;
             ctx.ellipse(0, 0, rad * 1.75, rad * 0.56, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          } else if (n.isLocal) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.strokeStyle = `${bodyColor}88`;
+            ctx.setLineDash([2.5, 3.5]);
+            ctx.lineWidth = 1;
+            ctx.arc(sp.x, sp.y, rad + 4, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
           }
