@@ -640,7 +640,8 @@
           baseAngle: Math.PI * 0.78,
           center: { x: 520, y: 705 },
           spinSpeed: -0.045,
-          coreRepo: "US-Tourism-CO2-Wavelet",
+          coreRepo: null,
+          coreLocalId: "local:tourism-research",
           agentOwner: "本機 Antigravity ＋ 衛星 Codex 強制雙邊協同審查",
           portalRule: "📌 碩專班論文歸 Master Portal；個人財務／實驗專案獨立"
         }
@@ -651,6 +652,24 @@
 
       // Local Desktop Research Clusters integrated into the Research Galaxy (🔬 學術研究與探索銀河)
       const LOCAL_CLUSTERS = [
+        {
+          id: "local:nstc-2027",
+          armKey: "research",
+          short: "🏛️ 2027 國科會計畫",
+          name: "本機研究旗艦星團：2027 國科會專題研究計畫",
+          role: "2027 年度國科會（NSTC）管理一學門專題研究計畫與頂級 SSCI 期刊（JHTM / IJHM / TM / JTR）次級資料實證研發專案",
+          localPath: "C:\\Users\\User\\Desktop\\2027 國科會",
+          updatedAt: "2026-12-10T09:08:22Z",
+          color: "#f472b6",
+          autoSchedule: null,
+          onlineUrl: null,
+          files: [
+            "CM03_1210.docx / CM03.docx（國科會計畫申請書最新稿）",
+            "2027_國科會專案實證研發流程圖.jpg ／ 研究架構圖正交連線優化.png",
+            "AGENTS.md / CLAUDE.md / CODEX.md / PROJECT_STATUS.md（三方協作與進度）",
+            "data/ · docs/ · scripts/ · output/ · skills/（R / Python 可重現實證架構）"
+          ]
+        },
         {
           id: "local:finance-research",
           armKey: "research",
@@ -701,7 +720,7 @@
         { name: "stock-investment-analysis", description: "股票投資分析與財務試算工具", pushed_at: "2026-10-27T12:41:54Z", html_url: `https://github.com/${OWNER}/stock-investment-analysis`, has_pages: true },
         { name: "ironman-course-predictor", description: "PACE ATLAS | 226/113 triathlon course analysis and race time scenarios", pushed_at: "2026-10-23T13:24:36Z", html_url: `https://github.com/${OWNER}/ironman-course-predictor`, has_pages: true },
         { name: "climate-transition-case-simulator", description: "氣候轉型財務個案互動模擬器", pushed_at: "2026-10-04T01:20:09Z", html_url: `https://github.com/${OWNER}/climate-transition-case-simulator`, has_pages: true },
-        { name: "US-Tourism-CO2-Wavelet", description: "美國旅遊與碳排放小波實證研究", pushed_at: "2026-02-13T04:16:11Z", html_url: `https://github.com/${OWNER}/US-Tourism-CO2-Wavelet`, has_pages: false }
+        { name: "US-Tourism-CO2-Wavelet", description: "📝 早期構想草稿留存（2026/02 僅上傳 2 份 R 程式碼 PDF，尚未進入正式實證執行）", pushed_at: "2026-02-13T04:16:11Z", html_url: `https://github.com/${OWNER}/US-Tourism-CO2-Wavelet`, has_pages: false }
       ];
 
       // Core Agents orbiting right around the Galactic Nucleus
@@ -725,7 +744,7 @@
             "🏊 三鐵運動銀河（tp-ironman-dashboard、ironman-course-predictor…）",
             "🎓 商管教學銀河（master-portal、11501 課程、財務個案模擬器…）",
             "✈️ 旅遊與生活銀河（travel-collection 旅遊收藏、hanoi-travel-guide…）",
-            "🔬 學術研究與探索銀河（US-Tourism-CO2-Wavelet、財金／觀光研究星團、stock-investment-analysis 及未來新專案）"
+            "🔬 學術研究與探索銀河（觀光旅遊研究銀核、2027 國科會計畫、財金研究星團、股票投資分析、旅遊碳排小波草稿）"
           ],
           note: "四大獨立銀河架構：以後您在 GitHub 每新增一個專案，按下「⟳ 同步銀河」就會自動歸入對應銀河！"
         },
@@ -988,13 +1007,14 @@
           cam: "research",
           steps: [
             {
-              title: "1/4 啟動學術研究任務（財金／觀光研究星團）",
-              desc: "【🔬 研究銀河】針對「財金類研究主題（1,142 篇）」或「觀光旅遊類研究主題（2,386 篇，具月底自動更新鏈）」進行假說建構、計量模型或 R&R 時，自動啟動 Codex 協同規範。",
+              title: "1/4 啟動學術研究任務（觀光核心／2027 國科會／財金）",
+              desc: "【🔬 研究銀河】以最活躍的「觀光旅遊類研究主題」為銀核，串聯「2027 國科會計畫（CM03）」與「財金類研究主題」，啟動假說、計量模型或計畫撰寫時自動觸發 Codex 協同。",
               beams: [
-                { from: "local:finance-research", to: "antigravity", color: "#e879f9" },
-                { from: "local:tourism-research", to: "antigravity", color: "#c084fc" }
+                { from: "local:tourism-research", to: "antigravity", color: "#d8b4fe" },
+                { from: "local:nstc-2027", to: "antigravity", color: "#f472b6" },
+                { from: "local:finance-research", to: "antigravity", color: "#e879f9" }
               ],
-              focus: "local:tourism-research"
+              focus: "local:nstc-2027"
             },
             {
               title: "2/4 建立 UTF-8 研究簡報並呼叫衛星 Codex",
@@ -1103,12 +1123,20 @@
         return baseAngle + 1.18 * Math.log(1 + r / 135);
       }
 
+      const DRAFT_REPOS = {
+        "US-Tourism-CO2-Wavelet": "📝 早期構想草稿（2026/02 僅上傳 2 份 R 程式碼 PDF，尚無資料集與實證結果，未進入正式執行）"
+      };
+
       function isCoreRepo(armKey, name) {
         return ARMS[armKey].coreRepo === name;
       }
 
-      // Build each domain's own independent galaxy: flagship repo as the glowing core,
-      // remaining repos + local Desktop research clusters orbiting evenly around that galaxy.
+      function isCoreLocal(armKey, localId) {
+        return ARMS[armKey].coreLocalId === localId;
+      }
+
+      // Build each domain's own independent galaxy: flagship repo (or flagship local research cluster)
+      // as the glowing core, remaining repos + local clusters orbiting evenly around that galaxy.
       function buildRepoNodes(repoList) {
         const filtered = repoList.filter((r) => r.name !== "agent-galaxy");
         state.repos = filtered;
@@ -1120,24 +1148,27 @@
           byArm[armKey].push(r);
         });
 
-        // Sort each galaxy: flagship core first, then monitored hubs, then most recently pushed
+        // Sort each galaxy: flagship core first, then monitored hubs, non-drafts before drafts, then most recently pushed
         Object.keys(byArm).forEach((armKey) => {
           const arm = ARMS[armKey];
           const list = byArm[armKey].sort((a, b) => {
-            const rank = (name) => (isCoreRepo(armKey, name) ? 2 : isHubRepo(name) ? 1 : 0);
+            const rank = (name) => (isCoreRepo(armKey, name) ? 3 : isHubRepo(name) ? 2 : DRAFT_REPOS[name] ? 0 : 1);
             const diff = rank(b.name) - rank(a.name);
             if (diff !== 0) return diff;
             return new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0);
           });
 
           const localForArm = LOCAL_CLUSTERS.filter((lc) => lc.armKey === armKey);
-          const satelliteTotal = list.filter((r) => !isCoreRepo(armKey, r.name)).length + localForArm.length;
+          const satelliteTotal =
+            list.filter((r) => !isCoreRepo(armKey, r.name)).length +
+            localForArm.filter((lc) => !isCoreLocal(armKey, lc.id)).length;
           let satIdx = 0;
 
           list.forEach((repo) => {
             const core = isCoreRepo(armKey, repo.name);
             const hub = isHubRepo(repo.name);
-            const r = core ? 0 : 96 + (satIdx % 2) * 48 + Math.floor(satIdx / 2) * 28;
+            const isDraft = Boolean(DRAFT_REPOS[repo.name]);
+            const r = core ? 0 : isDraft ? 168 : 96 + (satIdx % 2) * 44 + Math.floor(satIdx / 2) * 24;
             const theta = core ? arm.baseAngle : arm.baseAngle + (satIdx * (Math.PI * 2)) / Math.max(1, satelliteTotal);
             if (!core) satIdx++;
             const id = `repo:${repo.name}`;
@@ -1149,37 +1180,39 @@
               repo,
               isHub: hub,
               isCore: core,
+              isDraft,
               name: `${arm.short.split(" ")[0]} 專案星體：${repo.name}`,
               short: friendlyTitle,
-              role: repo.description || `${arm.name} 專案儲存庫`,
-              color: core ? "#ffffff" : hub ? arm.color : tintColor(arm.color),
-              glow: arm.glow,
-              radius: core ? 21 : hub ? 18 : 12.5,
+              role: DRAFT_REPOS[repo.name] || repo.description || `${arm.name} 專案儲存庫`,
+              color: core ? "#ffffff" : isDraft ? "#94a3b8" : hub ? arm.color : tintColor(arm.color),
+              glow: isDraft ? "rgba(148, 163, 184, 0.28)" : arm.glow,
+              radius: core ? 21 : hub ? 18 : isDraft ? 10.5 : 12.5,
               spiralR: r,
               spiralTheta: theta,
               pagesUrl: repo.has_pages !== false ? `https://${OWNER}.github.io/${repo.name}/` : null
             };
           });
 
-          // Place local Desktop research clusters neatly into their galaxy orbit
+          // Place local Desktop research clusters (core sits at r=0; others orbit neatly)
           localForArm.forEach((lc) => {
-            const r = 96 + (satIdx % 2) * 48 + Math.floor(satIdx / 2) * 28;
-            const theta = arm.baseAngle + (satIdx * (Math.PI * 2)) / Math.max(1, satelliteTotal);
-            satIdx++;
+            const core = isCoreLocal(armKey, lc.id);
+            const r = core ? 0 : 96 + (satIdx % 2) * 44 + Math.floor(satIdx / 2) * 24;
+            const theta = core ? arm.baseAngle : arm.baseAngle + (satIdx * (Math.PI * 2)) / Math.max(1, satelliteTotal);
+            if (!core) satIdx++;
             state.repoNodes[lc.id] = {
               id: lc.id,
               kind: "local",
               armKey,
               local: lc,
               isHub: false,
-              isCore: false,
+              isCore: core,
               isLocal: true,
               name: lc.name,
               short: lc.short,
               role: lc.role,
-              color: lc.color,
+              color: core ? "#ffffff" : lc.color,
               glow: arm.glow,
-              radius: 15,
+              radius: core ? 21 : 15,
               spiralR: r,
               spiralTheta: theta
             };
@@ -1199,7 +1232,7 @@
           "11501-business-ethics-sustainability": "📙 企業倫理",
           "climate-transition-case-simulator": "🌱 氣候轉型模擬器",
           "stock-investment-analysis": "📈 股票投資分析",
-          "US-Tourism-CO2-Wavelet": "🔬 旅遊碳排小波研究"
+          "US-Tourism-CO2-Wavelet": "📝 旅遊碳排小波 (構想草稿)"
         };
         return map[name] || `✨ ${name}`;
       }
@@ -1332,7 +1365,7 @@
                   <span style="width:11px;height:11px;border-radius:50%;background:${n.color};box-shadow:0 0 10px ${n.color};display:inline-block;"></span>
                   ${n.short}
                 </div>
-                <span class="tag ${arm.tagCls}">${arm.short}</span>
+                <span class="tag ${n.isDraft ? "warn" : arm.tagCls}">${n.isDraft ? "📝 構想草稿" : arm.short}</span>
               </div>
               <div style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:10px;">${n.role}</div>
               <div class="kv-list">
@@ -1434,7 +1467,7 @@
                   return `
                     <div class="feed-item" data-jump-node="${n.id}">
                       <div class="feed-top">
-                        <span>${n.short} ${n.isHub ? "<span class='tag info' style='margin-left:4px;'>主站監控</span>" : ""}</span>
+                        <span>${n.short} ${n.isHub ? "<span class='tag info' style='margin-left:4px;'>主站監控</span>" : n.isDraft ? "<span class='tag warn' style='margin-left:4px;'>構想草稿</span>" : ""}</span>
                         ${st ? `<span class="tag ${st.cls}">${st.text}</span>` : `<span class="tag">${relativeTime(n.repo.pushed_at)}</span>`}
                       </div>
                       <div class="feed-meta">
