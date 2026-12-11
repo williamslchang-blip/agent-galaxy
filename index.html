@@ -734,7 +734,7 @@
           kind: "agent",
           name: "核心艦長：本機 Antigravity",
           short: "🪐 Antigravity",
-          role: "跨旋臂總工程師 · 教學／旅遊開發 & 基建排雷",
+          role: "跨銀河總工程師 · 教學／旅遊開發 & 基建排雷",
           color: "#38bdf8",
           glow: "rgba(56, 189, 248, 0.62)",
           radius: 19,
@@ -743,11 +743,11 @@
           angle: -0.7,
           env: "Windows 本機工作站（完整檔案系統、gh CLI、codex CLI）",
           perms: "williamslchang-blip 完整 repo + workflow + Pages 權限",
-          comms: "即時呼叫貼身衛星 Codex；跨四條旋臂開發、修復並維護邊界規則",
+          comms: "即時呼叫貼身衛星 Codex；跨四座銀河開發、修復並維護邊界規則",
           owns: [
-            "🎓 教學旋臂主導開發＋自動登錄 Master Portal",
+            "🎓 教學銀河主導開發＋自動登錄 Master Portal",
             "🔬 學術研究任務自動啟動本地 Codex 雙邊協同",
-            "🏊 三鐵旋臂 Actions／Pages／跨平台基礎建設修復",
+            "🏊 三鐵銀河 Actions／Pages／跨平台基礎建設修復",
             "✈️ 旅遊與生活個人專案（嚴守隔離規則，不混入 Master Portal）"
           ],
           note: "全銀河唯一具備跨 repo 與 workflow 修改權限的本機主控代理人。"
@@ -772,7 +772,7 @@
             "學術研究假說、因果識別、計量模型、安慰劑檢定與 R&R 審核",
             "系統架構盲點檢查、安全性、冪等性與資料保護交叉檢核"
           ],
-          note: "緊密繞行 Antigravity，隨時對四條旋臂的高風險決策提供獨立審查。"
+          note: "緊密繞行 Antigravity，隨時對四座銀河的高風險決策提供獨立審查。"
         },
         muse: {
           id: "muse",
@@ -790,8 +790,8 @@
           perms: "williamslchang-blip Git 推送權限（直推 main 與觸發 workflow_dispatch）",
           comms: "與您即時對話；改動推送前必先 git pull --rebase origin main",
           owns: [
-            "🏊 三鐵旋臂：TP API 實測資料、每週鐵人新知綜合結論、儀表板日常推送",
-            "✈️ 旅遊旋臂：可協助整理旅遊收藏、攻略與行程更新"
+            "🏊 三鐵銀河：TP API 實測資料、每週鐵人新知綜合結論、儀表板日常推送",
+            "✈️ 旅遊銀河：可協助整理旅遊收藏、攻略與行程更新"
           ],
           note: "與本機 Antigravity/Codex 透過各專案的 main 與交接文件非同步協作。"
         },
@@ -832,7 +832,7 @@
       };
 
       // Classify any GitHub repo (current or future!) into one of the 4 Spiral Arms
-      // 已知專案直接指定旋臂：旅遊收藏簡介含「三鐵」會被三鐵規則誤攔、旅遊碳排研究含「旅遊」會被旅遊規則誤攔，關鍵字順序救不了，改用指定表；新專案仍走下方關鍵字規則
+      // 已知專案直接指定銀河：旅遊收藏簡介含「三鐵」會被三鐵規則誤攔、旅遊碳排研究含「旅遊」會被旅遊規則誤攔，關鍵字順序救不了，改用指定表；新專案仍走下方關鍵字規則
       const ARM_OVERRIDES = {
         "travel-collection": "travel",
         "US-Tourism-CO2-Wavelet": "research"
@@ -859,7 +859,7 @@
           steps: [
             {
               title: "1/4 點點抓 TrainingPeaks 實測並先 pull 同步",
-              desc: "【🏊 三鐵旋臂】點點在雲端 VM 抓回最新 TSS/IF/心率實測，並先執行 git pull --rebase origin main 避免與 Actions 搶推。",
+              desc: "【🏊 三鐵銀河】點點在雲端 VM 抓回最新 TSS/IF/心率實測，並先執行 git pull --rebase origin main 避免與 Actions 搶推。",
               beams: [{ from: "muse", to: "repo:tp-ironman-dashboard", color: "#fb7185" }],
               focus: "repo:tp-ironman-dashboard"
             },
@@ -877,7 +877,7 @@
             },
             {
               title: "4/4 鐵人線上儀表板無縫上線（HTTP 200）",
-              desc: "三鐵旋臂亮起翠綠健康光環，其餘三條旋臂完全零干擾！",
+              desc: "三鐵銀河亮起翠綠健康光環，其餘三座銀河完全零干擾！",
               beams: [{ from: "actions_hub", to: "repo:tp-ironman-dashboard", color: "#22d3ee" }],
               focus: "repo:tp-ironman-dashboard"
             }
@@ -888,7 +888,7 @@
           steps: [
             {
               title: "1/4 旅遊收藏新增露營／美食／行程資料",
-              desc: "【✈️ 旅遊旋臂】最新建立的 travel-collection（176 則收藏＋國內／國外旅遊總覽）與 hanoi-travel-guide 共同掛載在旅遊旋臂上。",
+              desc: "【✈️ 旅遊銀河】最新建立的 travel-collection（176 則收藏＋國內／國外旅遊總覽）與 hanoi-travel-guide 共同掛載在旅遊銀河裡。",
               beams: [
                 { from: "antigravity", to: "repo:travel-collection", color: "#fb923c" },
                 { from: "repo:hanoi-travel-guide", to: "repo:travel-collection", color: "#fdba74" }
@@ -897,7 +897,7 @@
             },
             {
               title: "2/4 遵守隔離憲章：不併入教學 Master Portal",
-              desc: "系統辨識為旅遊與生活旋臂（非教學專案），推送完成後不觸發 Master Portal 整合提醒，保持教學門戶純淨。",
+              desc: "系統辨識為旅遊與生活銀河（非教學專案），推送完成後不觸發 Master Portal 整合提醒，保持教學門戶純淨。",
               beams: [{ from: "repo:travel-collection", to: "nucleus", color: "#fb923c" }],
               focus: "repo:travel-collection"
             },
@@ -909,7 +909,7 @@
             },
             {
               title: "4/4 旅遊收藏線上總覽即時上線！",
-              desc: "https://williamslchang-blip.github.io/travel-collection/ 亮綠燈完成更新；未來新增日本、歐洲旅遊指南也會自動長在同一條旋臂！",
+              desc: "https://williamslchang-blip.github.io/travel-collection/ 亮綠燈完成更新；未來新增日本、歐洲旅遊指南也會自動長在同一座旅遊銀河裡！",
               beams: [{ from: "actions_hub", to: "repo:travel-collection", color: "#fb923c" }],
               focus: "repo:travel-collection"
             }
@@ -957,13 +957,13 @@
           steps: [
             {
               title: "1/4 本機 Antigravity 開發或改版課程網站",
-              desc: "【🎓 教學旋臂】更新 11501 課程簡報、財務個案或氣候轉型模擬器並推送至對應教學 repo。",
+              desc: "【🎓 教學銀河】更新 11501 課程簡報、財務個案或氣候轉型模擬器並推送至對應教學 repo。",
               beams: [{ from: "antigravity", to: "repo:11501-leadership-and-management", color: "#60a5fa" }],
               focus: "repo:11501-leadership-and-management"
             },
             {
               title: "2/4 命中教學規則 → 主動詢問整合 Master Portal",
-              desc: "偵測為教學旋臂專案，依本機 AGENTS.md 主動確認歸屬分類（sem11501 / cases / finance / sem11502 / master_thesis）。",
+              desc: "偵測為教學銀河專案，依本機 AGENTS.md 主動確認歸屬分類（sem11501 / cases / finance / sem11502 / master_thesis）。",
               beams: [{ from: "repo:11501-leadership-and-management", to: "repo:master-portal", color: "#818cf8" }],
               focus: "repo:master-portal"
             },
@@ -1394,7 +1394,7 @@
           </div>
 
           <div class="card">
-            <div class="card-header"><div class="card-title">📦 負責範圍與旋臂分工</div></div>
+            <div class="card-header"><div class="card-title">📦 負責範圍與銀河分工</div></div>
             <ul class="bullet-list">${n.owns.map((item) => `<li>${item}</li>`).join("")}</ul>
           </div>
 
