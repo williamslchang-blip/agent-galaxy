@@ -552,7 +552,8 @@
               <span class="tag edu">僅教學銀河納入</span>
             </div>
             <ul class="bullet-list">
-              <li><strong>🎓 教學銀河（Master Portal 星系）</strong>：以 <span class="code-chip">master-portal</span> 為銀核，6 大「學期／類別」為第一層行星、23 個「子項目」為衛星；教學課程／個案／模擬器 push 後主動同步整合。</li>
+              <li><strong>🎓 教學銀河（Master Portal 星系）</strong>：以 <span class="code-chip">master-portal</span> 為銀核，5 大「學期／類別」為第一層行星、21 個「子項目」為衛星；教學課程／個案／模擬器 push 後主動同步整合。</li>
+              <li><strong>🔬 學術研究與探索銀河</strong>：觀光餐旅與五大財金頂刊圖譜、2027 國科會計畫、ESG 漂綠等學術研究專案專屬於此銀河，<strong>不列入 Master Portal 教學總入口</strong>。</li>
               <li><strong>🏊 三鐵銀河</strong>（如 <span class="code-chip">tp-ironman-dashboard</span>）與 <strong>✈️ 旅遊銀河</strong>（如 <span class="code-chip">travel-collection</span>、<span class="code-chip">hanoi-travel-guide</span>）皆屬個人生活專案，<strong>不整合進 Master Portal、不跳整合提醒</strong>。</li>
             </ul>
           </div>
@@ -626,7 +627,7 @@
           spinSpeed: -0.038,
           coreRepo: "master-portal",
           agentOwner: "本機 Antigravity 主導開發並同步登錄 Master Portal（學期類別為第一層行星、子項目為衛星）",
-          portalRule: "✅ 教學銀河（以 Master Portal 為銀核，6 大學期類別為第一層行星、22 個子項目為衛星）"
+          portalRule: "✅ 教學銀河（以 Master Portal 為銀核，5 大學期類別為第一層行星、21 個子項目為衛星）"
         },
         travel: {
           id: "travel",
@@ -682,7 +683,7 @@
           role: "115學年度第一學期主力課程：EMBA 領導與管理（含4大財務個案）、企業倫理與永續、大一管理探索二NEW",
           color: "#38bdf8",
           orbitR: 142,
-          angle: -0.18,
+          angle: -0.25,
           radius: 13.5,
           moonOrbit: 35,
           satellites: [
@@ -735,7 +736,7 @@
           role: "115學年度第二學期課程與高中銜接微學分教材（信託法規與實務已上線互動模擬器）",
           color: "#34d399",
           orbitR: 114,
-          angle: 0.86,
+          angle: 1.01,
           radius: 11.5,
           moonOrbit: 28,
           satellites: [
@@ -773,7 +774,7 @@
           role: "本土航太與哈佛商學院經典財務個案全套教材：簡報網站、互動財務模型、Excel、解析與理論講義",
           color: "#fb7185",
           orbitR: 144,
-          angle: 1.92,
+          angle: 2.26,
           radius: 13,
           moonOrbit: 36,
           satellites: [
@@ -831,7 +832,7 @@
           role: "EMBA 碩士在職專班實證論文指導與完整 R 腳本／TEJ／事件研究資料集",
           color: "#a78bfa",
           orbitR: 114,
-          angle: 2.96,
+          angle: 3.52,
           radius: 11.5,
           moonOrbit: 28,
           satellites: [
@@ -867,7 +868,7 @@
           role: "商管與通識財務決策互動試算平台：涵蓋氣候轉型、WACC、MM稅盾、現金預算、不動產與個人理財等 10 大模組",
           color: "#fbbf24",
           orbitR: 150,
-          angle: 4.02,
+          angle: 4.78,
           radius: 14,
           moonOrbit: 28,
           outerMoonOrbit: 45,
@@ -962,42 +963,6 @@
               sub: "WTP、ESG雷達、碳費利潤比、減碳NPV、CBAM、0050 vs 00878 與漂綠偵探",
               onlineUrl: `${MP_PAGES}${encodeRelPath("財務計算/綠色金融與ESG永續投資/index.html")}`,
               highlights: ["8 大互動實務模組 ＋ 小組課堂學習單在線紀錄與列印"]
-            }
-          ]
-        },
-        {
-          id: "research",
-          short: "🔬 學術研究",
-          name: "學術研究（Master Portal 專區）",
-          badge: "2 項專題 · 頂刊圖譜",
-          role: "整合於 Master Portal 的國際頂刊文獻計量與專題互動圖譜（與左側研究銀河連動）",
-          color: "#22d3ee",
-          orbitR: 112,
-          angle: 5.08,
-          radius: 11,
-          moonOrbit: 26,
-          satellites: [
-            {
-              id: "tourism_hospitality",
-              short: "🗺️ 觀光旅遊頂刊圖譜",
-              name: "觀光旅遊類研究主題 (2025–2026 頂刊盤點)",
-              badge: "七大 SSCI 頂刊 · N=2,647",
-              sub: "2025–2026 國際七大觀光餐旅期刊概念分配結合圖譜、研究趨勢與次級資料議題",
-              onlineUrl: `${MP_PAGES}${encodeRelPath("學術研究/觀光旅遊類研究主題/index.html")}`,
-              highlights: [
-                "涵蓋 TM、JTR、ATR、IJHM、IJCHM、JST、JHMM 共 2,647 篇實證語料與每月自動更新"
-              ]
-            },
-            {
-              id: "finance_top5",
-              short: "💰 財金五大頂刊圖譜",
-              name: "財金類研究主題 (2025–2026 五大頂刊盤點)",
-              badge: "五大財金頂刊 · N=1,142",
-              sub: "2025–2026 國際五大財金頂刊（JF/JFE/RFS/JBF/JEF）概念圖譜、資本資產定價專題（65 篇）與未來研究方向",
-              onlineUrl: `${MP_PAGES}${encodeRelPath("學術研究/財金類研究主題/index.html")}`,
-              highlights: [
-                "涵蓋 JF、JFE、RFS、JBF、JEF 共 1,142 篇（完整摘要 98.3%）、28 微觀概念 MDS 與 CAPM 六大主軸（Antigravity × Codex 校準）"
-              ]
             }
           ]
         }
@@ -1377,7 +1342,7 @@
             },
             {
               title: "4/4 Master Portal 銀核與行星衛星系統即時同步完成",
-              desc: "教學總入口綠燈上線，學生可由 Master Portal 一站存取 6 大學期類別行星與 22 項課程／模擬器衛星！",
+              desc: "教學總入口綠燈上線，學生可由 Master Portal 一站存取 5 大學期類別行星與 21 項課程／模擬器衛星！",
               beams: [{ from: "actions_hub", to: "repo:master-portal", color: "#818cf8" }],
               focus: "repo:master-portal"
             }
