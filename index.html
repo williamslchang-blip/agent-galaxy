@@ -1052,6 +1052,7 @@
           name: "線上圖譜＋桌面同步星團：財金類研究主題",
           role: "2025–2026 五大財金期刊（1,142 篇）概念分配結合圖譜、資本資產定價專題（65 篇）與可持續研究方向",
           localPath: "C:\\Users\\User\\Desktop\\財金類研究主題",
+          localHtmlUrl: "file:///C:/Users/User/Desktop/%E8%B2%A1%E9%87%91%E9%A1%9E%E7%A0%94%E7%A9%B6%E4%B8%BB%E9%A1%8C/2025-2026_%E4%BA%94%E5%A4%A7%E8%B2%A1%E9%87%91%E6%9C%9F%E5%88%8A%E7%A0%94%E7%A9%B6%E6%A6%82%E5%BF%B5%E5%88%86%E9%85%8D%E7%B5%90%E5%90%88%E5%9C%96%E8%AD%9C.html",
           updatedAt: "2026-12-13T03:19:27Z",
           color: "#e879f9",
           autoSchedule: null,
@@ -1979,6 +1980,7 @@
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
                 <button class="btn" id="btnCopyLocalPath" style="font-size:11.5px;padding:4px 9px;">📋 複製本機路徑</button>
+                ${lc.localHtmlUrl ? `<a class="btn" id="btnOpenLocalHtml" href="${lc.localHtmlUrl}" target="_blank" rel="noopener" style="font-size:11.5px;padding:4px 9px;text-decoration:none;border-color:rgba(232,121,249,0.55);color:#f0abfc;" title="${lc.localHtmlUrl}">📂 開啟本機圖譜 ↗</a>` : ""}
                 ${lc.onlineUrl ? `<a class="btn edu active" href="${lc.onlineUrl}" target="_blank" rel="noopener" style="font-size:11.5px;padding:4px 9px;text-decoration:none;">🗺️ 開啟線上概念圖譜 ↗</a>` : ""}
               </div>
             </div>
@@ -2001,6 +2003,19 @@
                 setTimeout(() => { copyBtn.textContent = "📋 複製本機路徑"; }, 1800);
               } catch {
                 prompt("請複製本機路徑：", lc.localPath);
+              }
+            });
+          }
+          const openLocalBtn = document.getElementById("btnOpenLocalHtml");
+          if (openLocalBtn && window.location.protocol.startsWith("http")) {
+            openLocalBtn.addEventListener("click", async (e) => {
+              e.preventDefault();
+              try {
+                await navigator.clipboard.writeText(lc.localHtmlUrl);
+                openLocalBtn.textContent = "✅ 已複製本機連結（貼至網址列）";
+                setTimeout(() => { openLocalBtn.textContent = "📂 開啟本機圖譜 ↗"; }, 2400);
+              } catch {
+                prompt("瀏覽器於 HTTPS 下會阻擋直接開啟 file:///，請複製後貼至新分頁網址列：", lc.localHtmlUrl);
               }
             });
           }
