@@ -396,6 +396,18 @@
       display: flex; align-items: center; justify-content: space-between; margin-top: 2px;
     }
 
+    .sat-chip-row {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.16);
+    }
+    .sat-chip {
+      font-size: 10.6px; padding: 2.5px 7.5px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1; cursor: pointer; transition: all 0.18s; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .sat-chip:hover { border-color: var(--border-bright); color: #ffffff; background: rgba(30, 41, 59, 0.96); transform: translateY(-1px); }
+    .sat-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
     .sidebar-footer {
       padding: 8px 14px; border-top: 1px solid var(--border); background: rgba(4, 8, 20, 0.9);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -450,7 +462,7 @@
 
     <main class="stage-wrap">
       <div class="stage-hint" id="armLegends"></div>
-      <div class="zoom-help">滾輪縮放 · 拖曳平移 · 點擊星體查看詳情</div>
+      <div class="zoom-help">滾輪縮放 · 拖曳平移 · 點擊查看詳情 · 雙擊聚焦星體</div>
       <canvas id="cosmos"></canvas>
 
       <div id="scenarioHud" class="scenario-hud">
@@ -540,7 +552,7 @@
               <span class="tag edu">僅教學銀河納入</span>
             </div>
             <ul class="bullet-list">
-              <li><strong>🎓 教學銀河專案</strong>（學期課程、教學簡報、財務個案、模擬器、碩專班論文）push 後，主動詢問並同步整合至 <span class="code-chip">master-portal</span>。</li>
+              <li><strong>🎓 教學銀河（Master Portal 星系）</strong>：以 <span class="code-chip">master-portal</span> 為銀核，6 大「學期／類別」為第一層行星、23 個「子項目」為衛星；教學課程／個案／模擬器 push 後主動同步整合。</li>
               <li><strong>🏊 三鐵銀河</strong>（如 <span class="code-chip">tp-ironman-dashboard</span>）與 <strong>✈️ 旅遊銀河</strong>（如 <span class="code-chip">travel-collection</span>、<span class="code-chip">hanoi-travel-guide</span>）皆屬個人生活專案，<strong>不整合進 Master Portal、不跳整合提醒</strong>。</li>
             </ul>
           </div>
@@ -613,8 +625,8 @@
           center: { x: 1085, y: 295 },
           spinSpeed: -0.038,
           coreRepo: "master-portal",
-          agentOwner: "本機 Antigravity 主導開發並同步登錄 Master Portal",
-          portalRule: "✅ 教學銀河（上傳後自動整合進 Master Portal）"
+          agentOwner: "本機 Antigravity 主導開發並同步登錄 Master Portal（學期類別為第一層行星、子項目為衛星）",
+          portalRule: "✅ 教學銀河（以 Master Portal 為銀核，6 大學期類別為第一層行星、22 個子項目為衛星）"
         },
         travel: {
           id: "travel",
@@ -649,6 +661,351 @@
 
       // Primary flagship hubs whose GitHub Actions we monitor every refresh
       const MONITORED_REPOS = ["tp-ironman-dashboard", "master-portal", "travel-collection"];
+
+      function encodeRelPath(p) {
+        const [rawPath, hash] = String(p).split("#");
+        const encoded = rawPath.split("/").map((seg) => encodeURIComponent(seg)).join("/");
+        return hash ? `${encoded}#${hash}` : encoded;
+      }
+
+      const MP_PAGES = `https://${OWNER}.github.io/master-portal/`;
+      const MP_RAW = `https://raw.githubusercontent.com/${OWNER}/master-portal/main/`;
+      const LEAD_PAGES = `https://${OWNER}.github.io/11501-leadership-and-management/`;
+
+      // Master Portal 教學銀河階層：Master Portal（銀核）→ 學期／類別（第一層行星）→ 子項目（衛星）
+      const MASTER_PORTAL_SYSTEM = [
+        {
+          id: "sem11501",
+          short: "🎓 11501 學期課程",
+          name: "11501 學期課程主控台",
+          badge: "3 堂課 · 51 單元",
+          role: "115學年度第一學期主力課程：EMBA 領導與管理（含4大財務個案）、企業倫理與永續、大一管理探索二NEW",
+          color: "#38bdf8",
+          orbitR: 142,
+          angle: -0.18,
+          radius: 13.5,
+          moonOrbit: 35,
+          satellites: [
+            {
+              id: "leadership",
+              short: "👑 領導與管理",
+              name: "11501 領導與管理",
+              badge: "EMBA 碩專 · 15 單元",
+              sub: "EMBA 碩士在職專班 · 11 主題 ＋ 4 大實務財務個案",
+              repoName: "11501-leadership-and-management",
+              onlineUrl: LEAD_PAGES,
+              highlights: [
+                "W02–W16：從管理者到領導者、領導風格、情境領導、激勵、溝通、團隊、衝突談判、權力政治、決策偏誤、EQ、變革領導",
+                "Case 01–04：翔鷹航太、Hubbard Computer、Stephenson Real Estate、Piepkorn Manufacturing"
+              ]
+            },
+            {
+              id: "ethics",
+              short: "🌱 企業倫理與永續",
+              name: "11501 企業倫理與永續經營",
+              badge: "商管核心 / ESG · 18 週",
+              sub: "商管核心 · 18 週完整系列（ESG、淨零、治理與董事會模擬）",
+              repoName: "11501-business-ethics-sustainability",
+              onlineUrl: `https://${OWNER}.github.io/11501-business-ethics-sustainability/`,
+              highlights: [
+                "第1–9週：企業倫理、道德理論、CSR/CSV、ESG、淨零排放、利害關係人、公司治理、永續報告、永續金融",
+                "第10–18週：永續供應鏈、AI數位治理、永續創新、標竿案例、危機管理、顧問專題、TNFD、董事會模擬"
+              ]
+            },
+            {
+              id: "explore",
+              short: "🧭 管理探索二NEW",
+              name: "11501 管理探索二NEW",
+              badge: "大一通識 · 18 週",
+              sub: "大一通識核心 · 18 週 54 小時（含 W12 五大財務試算 & W18 四次工業革命）",
+              repoName: "11501-management-discovery-2",
+              onlineUrl: `https://${OWNER}.github.io/11501-management-discovery-2/`,
+              highlights: [
+                "第1–11週：財經素養、通膨、央行利率、股市、ETF、數位金融、外匯、期中檢核、保險、不動產、綜所稅",
+                "第12–18週：資產負債表與五大理財試算、半導體、GenAI、綠色金融、Web3、期末發表、四次工業革命"
+              ]
+            }
+          ]
+        },
+        {
+          id: "sem11502",
+          short: "🌱 11502 學期課程",
+          name: "11502 學期課程主控台",
+          badge: "2 項課程 · 新學期",
+          role: "115學年度第二學期課程與高中銜接微學分教材（信託法規與實務已上線互動模擬器）",
+          color: "#34d399",
+          orbitR: 114,
+          angle: 0.86,
+          radius: 11.5,
+          moonOrbit: 28,
+          satellites: [
+            {
+              id: "trust",
+              short: "📜 信託法規與實務",
+              name: "11502 信託法規與實務",
+              badge: "商管核心 · 證照互動教材",
+              sub: "信託法規、四象限管理運用模擬器、三大確定性與歷屆高頻測驗",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("11502 信託/index.html")}`,
+              highlights: [
+                "法規 Ch01：信託概論與分類、三方當事人權利義務、三大確定性法則",
+                "內建資金管理運用四象限互動判定模擬器與 10 道歷屆高頻陷阱題"
+              ]
+            },
+            {
+              id: "sanmin",
+              short: "🏫 三民高中微課程",
+              name: "11502 三民高中財金微課程",
+              badge: "高中銜接微學分 · 規劃中",
+              sub: "高中生財金素養與商業探索微課程整體規劃與教學設計",
+              isPlaceholder: true,
+              onlineUrl: `${MP_RAW}${encodeRelPath("11502 三民高中/115-2 三民高中財金微課程規畫.docx")}`,
+              highlights: [
+                "115-2 三民高中財金微課程規畫.docx（生活化財務素養、財金系探索與商業個案引導）"
+              ]
+            }
+          ]
+        },
+        {
+          id: "cases",
+          short: "💼 實務財務個案",
+          name: "實務財務個案教學庫",
+          badge: "4 大個案 · 9 單元",
+          role: "本土航太與哈佛商學院經典財務個案全套教材：簡報網站、互動財務模型、Excel、解析與理論講義",
+          color: "#fb7185",
+          orbitR: 144,
+          angle: 1.92,
+          radius: 13,
+          moonOrbit: 36,
+          satellites: [
+            {
+              id: "case1",
+              short: "✈️ 個案1 翔鷹航太",
+              name: "財務個案 1：翔鷹航太科技",
+              badge: "本土航太 · 資本預算",
+              sub: "勞退自提 6% 節稅現值、員工持股信託 100% 獎勵與台幣 ETF 配置抉擇",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案1/index.html")}`,
+              highlights: [
+                "全套資源：教學簡報網站、互動財務模型、Excel 模型、個案內容／解析／教學指引"
+              ]
+            },
+            {
+              id: "case2",
+              short: "💻 個案2 Hubbard",
+              name: "財務個案 2：Hubbard Computer",
+              badge: "WACC 估算 · 純業務法",
+              sub: "非上市公司 WACC 精算、純業務法去除與還原財務槓桿與資本預算抉擇",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案2/index.html")}`,
+              highlights: [
+                "全套資源：簡報網站、互動模型、Excel、六大問題完整解析網頁與 Word 講義"
+              ]
+            },
+            {
+              id: "case3",
+              short: "🏢 個案3 SRE",
+              name: "財務個案 3：Stephenson Real Estate",
+              badge: "MM 定理 · 利息稅盾",
+              sub: "資本結構重組、利息稅盾現值、市場價值資產負債表與經理人創傷偏誤",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案3/index.html")}`,
+              highlights: [
+                "全套資源：簡報網站、互動模型、Excel、個案解析講義 ＋ 14 章資本結構理論講義"
+              ]
+            },
+            {
+              id: "case4",
+              short: "📦 個案4 Piepkorn",
+              name: "財務個案 4：Piepkorn Manufacturing",
+              badge: "營運資金 · 現金預算",
+              sub: "滾動式季度現金預算表、短期融資自動調度（Cash Sweep）與 CCC 優化",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案4/index.html")}`,
+              highlights: [
+                "全套資源：簡報網站、互動模型、Excel、個案解析講義 ＋ 14 章營運資金理論講義"
+              ]
+            }
+          ]
+        },
+        {
+          id: "theses",
+          short: "📚 碩士論文指導",
+          name: "碩士論文與實證研究庫",
+          badge: "2 篇碩論 · 實證資料",
+          role: "EMBA 碩士在職專班實證論文指導與完整 R 腳本／TEJ／事件研究資料集",
+          color: "#a78bfa",
+          orbitR: 114,
+          angle: 2.96,
+          radius: 11.5,
+          moonOrbit: 28,
+          satellites: [
+            {
+              id: "ma",
+              short: "🏦 金金併碩論",
+              name: "台灣金金併與金融整併碩論",
+              badge: "TEJ 實證研究",
+              sub: "公司治理、ESG 差距與價值創造實證研究（19 支自動化 R 腳本）",
+              isPlaceholder: true,
+              highlights: [
+                "涵蓋 19 支全自動化 R 實證分析腳本、TEJ 實證資料集與論文實證正文整編"
+              ]
+            },
+            {
+              id: "etf50",
+              short: "📈 0050 ETF碩論",
+              name: "元大台灣50 ETF成分股調整碩論",
+              badge: "事件研究法",
+              sub: "2003–2026 定審成分股調整對股價與流動性影響實證研究",
+              isPlaceholder: true,
+              highlights: [
+                "涵蓋 2003–2026 年完整定審事件研究、日行情資料集與回歸分析實證模型"
+              ]
+            }
+          ]
+        },
+        {
+          id: "fincalc",
+          short: "🧮 財務計算分析",
+          name: "財務計算分析",
+          badge: "10 大互動模型",
+          role: "商管與通識財務決策互動試算平台：涵蓋氣候轉型、WACC、MM稅盾、現金預算、不動產與個人理財等 10 大模組",
+          color: "#fbbf24",
+          orbitR: 150,
+          angle: 4.02,
+          radius: 14,
+          moonOrbit: 28,
+          outerMoonOrbit: 45,
+          satellites: [
+            {
+              id: "climate",
+              short: "🍃 氣候轉型模擬",
+              name: "企業氣候轉型財務決策模擬",
+              badge: "8大情境 · 財務三表",
+              sub: "ABC企業碳稅衝擊、資本支出與財務三表動態聯動",
+              repoName: "climate-transition-case-simulator",
+              onlineUrl: `https://${OWNER}.github.io/climate-transition-case-simulator/`,
+              highlights: ["8 大轉型情境切換、5 組敏感度滑桿與 C-Suite 財務三表即時連動"]
+            },
+            {
+              id: "hubbard_wacc",
+              short: "⚖️ WACC 純業務法",
+              name: "Hubbard Computer WACC 與純業務法運算模型",
+              badge: "哈佛商院 · 資本成本",
+              sub: "非上市公司加權平均資本成本（WACC）與純業務法敏感度分析",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("財務個案/財務個案2/財務個案2_Hubbard_Computer_互動式財務模型.html")}`,
+              highlights: ["Hamada 去槓桿／加槓桿貝他推導與資本預算折現精算"]
+            },
+            {
+              id: "aerotaiwan_pension",
+              short: "📊 勞退與 ETF 配置",
+              name: "翔鷹航太 勞退自提與 ETF 資產配置精算模型",
+              badge: "資產配置 · 複利現值",
+              sub: "勞退自提 6% 節稅現值、員工持股信託 100% 獎勵與台幣 ETF 配置",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("財務個案/財務個案1/財務個案1_翔鷹航太_互動式財務模型.html")}`,
+              highlights: ["0050 / 0056 / 00878 長線資產配置與複利現值試算"]
+            },
+            {
+              id: "real_estate",
+              short: "🏠 不動產財務決策",
+              name: "不動產：買房、房貸、租屋與投資財務決策",
+              badge: "房貸寬限 · 360期推演",
+              sub: "本息／本金攤還、寬限期陷阱、DSR、租買機會成本與少子化情境模擬",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("財務計算/不動產/index.html")}`,
+              highlights: ["360 期逐月動態推演引擎（支援 CSV 匯出）與國發會少子化 6 大情境"]
+            },
+            {
+              id: "lump_vs_dca",
+              short: "🪙 單筆 vs 定期定額",
+              name: "單筆投資 vs. 定期定額 (Lump-Sum vs. DCA)",
+              badge: "複利時效 · 行為財務學",
+              sub: "Vanguard 歷史實證 68% 勝率、敏感度滑桿與首年暴跌微笑曲線模擬",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("財務計算/單筆投資vs定期定額/index.html")}`,
+              highlights: ["100 萬 10 年基準案例對照、四組敏感度滑桿與算式透視器"]
+            },
+            {
+              id: "sre_capital_structure",
+              short: "🏛️ MM 稅盾模型",
+              name: "Stephenson Real Estate 資本結構與 MM 稅盾模型",
+              badge: "哈佛商院 · 利息稅盾",
+              sub: "MM 定理有稅模型、動態市場價值資產負債表與 WACC 敏感度曲線",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案3/財務個案3_Stephenson_Real_Estate_互動式財務模型.html")}`,
+              highlights: ["所得稅率、發債規模與利率對股價與股東財富增量之即時模擬"]
+            },
+            {
+              id: "pm_working_capital",
+              short: "💧 現金預算模型",
+              name: "Piepkorn Manufacturing 營運資金與現金預算模型",
+              badge: "哈佛商院 · 現金預算",
+              sub: "滾動現金預算、短期自動調度與原紙通膨壓力測試互動模擬",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_互動式財務模型.html")}`,
+              highlights: ["安全現金門檻、DSO 天數、設備租賃與 75% 紙漿通膨壓力測試"]
+            },
+            {
+              id: "personal_finance",
+              short: "🐷 個人理財五大決策",
+              name: "個人理財五大核心決策與計算分析",
+              badge: "通識核心 · 5大模組",
+              sub: "緊急預備金、債務雪球vs雪崩、四年存30萬、提早儲蓄與 FIRE 退休",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("財務計算/個人財務決策與計算分析/index.html")}`,
+              highlights: ["五大模組互動試算系統 ＋ Word 原生公式教學手冊"]
+            },
+            {
+              id: "pension_planning",
+              short: "🧓 大學生退休金規劃",
+              name: "管理探索二：大學生退休金儲蓄規劃活動",
+              badge: "大一通識 · 六步驟試算",
+              sub: "4% 安全提領法則、複利反推每月應存 PMT 與起薪 3.5 萬可行性健檢",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("財務計算/退休金規劃/index.html")}`,
+              highlights: ["六步驟互動試算、43 年資產 J 曲線與 A4 一頁紙互動學習單"]
+            },
+            {
+              id: "green_finance_esg",
+              short: "🌿 綠色金融與ESG",
+              name: "管理探索二：綠色金融與 ESG 永續投資 8 大課堂活動平台",
+              badge: "通識核心 · 8大模組",
+              sub: "WTP、ESG雷達、碳費利潤比、減碳NPV、CBAM、0050 vs 00878 與漂綠偵探",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("財務計算/綠色金融與ESG永續投資/index.html")}`,
+              highlights: ["8 大互動實務模組 ＋ 小組課堂學習單在線紀錄與列印"]
+            }
+          ]
+        },
+        {
+          id: "research",
+          short: "🔬 學術研究",
+          name: "學術研究（Master Portal 專區）",
+          badge: "2 項專題 · 頂刊圖譜",
+          role: "整合於 Master Portal 的國際頂刊文獻計量與專題互動圖譜（與左側研究銀河連動）",
+          color: "#22d3ee",
+          orbitR: 112,
+          angle: 5.08,
+          radius: 11,
+          moonOrbit: 26,
+          satellites: [
+            {
+              id: "tourism_hospitality",
+              short: "🗺️ 觀光旅遊頂刊圖譜",
+              name: "觀光旅遊類研究主題 (2025–2026 頂刊盤點)",
+              badge: "七大 SSCI 頂刊 · N=2,647",
+              sub: "2025–2026 國際七大觀光餐旅期刊概念分配結合圖譜、研究趨勢與次級資料議題",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("學術研究/觀光旅遊類研究主題/index.html")}`,
+              highlights: [
+                "涵蓋 TM、JTR、ATR、IJHM、IJCHM、JST、JHMM 共 2,647 篇實證語料與每月自動更新"
+              ]
+            },
+            {
+              id: "finance_top5",
+              short: "💰 財金五大頂刊圖譜",
+              name: "財金類研究主題 (2025–2026 五大頂刊盤點)",
+              badge: "五大財金頂刊 · N=1,142",
+              sub: "2025–2026 國際五大財金頂刊（JF/JFE/RFS/JBF/JEF）概念圖譜、資本資產定價專題（65 篇）與未來研究方向",
+              onlineUrl: `${MP_PAGES}${encodeRelPath("學術研究/財金類研究主題/index.html")}`,
+              highlights: [
+                "涵蓋 JF、JFE、RFS、JBF、JEF 共 1,142 篇（完整摘要 98.3%）、28 微觀概念 MDS 與 CAPM 六大主軸（Antigravity × Codex 校準）"
+              ]
+            }
+          ]
+        }
+      ];
+
+      const MASTER_PORTAL_MAPPED_REPOS = new Set(
+        MASTER_PORTAL_SYSTEM.flatMap((t1) => t1.satellites.map((s) => s.repoName).filter(Boolean))
+      );
 
       // Local Desktop Research Clusters integrated into the Research Galaxy (🔬 學術研究與探索銀河)
       const LOCAL_CLUSTERS = [
@@ -692,17 +1049,19 @@
           id: "local:finance-research",
           armKey: "research",
           short: "💰 財金類研究主題",
-          name: "本機研究星團：財金類研究主題",
-          role: "2025–2026 五大財金期刊（1,142 篇）主題分析、資本資產定價專題與可持續研究方向",
+          name: "線上圖譜＋桌面同步星團：財金類研究主題",
+          role: "2025–2026 五大財金期刊（1,142 篇）概念分配結合圖譜、資本資產定價專題（65 篇）與可持續研究方向",
           localPath: "C:\\Users\\User\\Desktop\\財金類研究主題",
-          updatedAt: "2026-12-05T10:02:15Z",
+          updatedAt: "2026-12-13T03:19:27Z",
           color: "#e879f9",
           autoSchedule: null,
-          onlineUrl: null,
+          onlineUrl: "https://williamslchang-blip.github.io/master-portal/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6/%E8%B2%A1%E9%87%91%E9%A1%9E%E7%A0%94%E7%A9%B6%E4%B8%BB%E9%A1%8C/",
           files: [
             "2025-2026_五大財金期刊論文總表_1142篇.xlsx",
             "2025-2026_國際五大財金期刊研究主題分析與建議.docx",
-            "2025-2026_資本資產定價專題整理與可持續研究方向.docx"
+            "2025-2026_資本資產定價專題整理與可持續研究方向.docx",
+            "2025-2026_五大財金期刊研究概念分配結合圖譜.html（線上互動圖譜同步）",
+            "圖1 五大財金概念分配網絡圖.png ／ 圖2 領域×前沿×方法熱力矩陣.png"
           ]
         },
         {
@@ -863,7 +1222,7 @@
         galaxy:    { cx: 800, cy: 500, zoom: 1.0 },
         core:      { cx: 800, cy: 500, zoom: 2.05 },
         triathlon: { cx: 520, cy: 295, zoom: 1.55 },
-        teaching:  { cx: 1085, cy: 295, zoom: 1.55 },
+        teaching:  { cx: 1085, cy: 295, zoom: 1.52 },
         travel:    { cx: 1085, cy: 705, zoom: 1.55 },
         research:  { cx: 520, cy: 705, zoom: 1.55 }
       };
@@ -993,19 +1352,22 @@
           cam: "teaching",
           steps: [
             {
-              title: "1/4 本機 Antigravity 開發或改版課程網站",
-              desc: "【🎓 教學銀河】更新 11501 課程簡報、財務個案或氣候轉型模擬器並推送至對應教學 repo。",
-              beams: [{ from: "antigravity", to: "repo:11501-leadership-and-management", color: "#60a5fa" }],
-              focus: "repo:11501-leadership-and-management"
+              title: "1/4 本機 Antigravity 開發或改版課程子項目衛星",
+              desc: "【🎓 教學銀河】更新 11501 領導與管理衛星、實務財務個案或財務計算模型並推送至對應儲存庫。",
+              beams: [{ from: "antigravity", to: "mp:sem11501:leadership", color: "#38bdf8" }],
+              focus: "mp:sem11501:leadership"
             },
             {
-              title: "2/4 命中教學規則 → 主動詢問整合 Master Portal",
-              desc: "偵測為教學銀河專案，依本機 AGENTS.md 主動確認歸屬分類（sem11501 / cases / finance / sem11502 / master_thesis）。",
-              beams: [{ from: "repo:11501-leadership-and-management", to: "repo:master-portal", color: "#818cf8" }],
-              focus: "repo:master-portal"
+              title: "2/4 命中教學規則 → 經由第一層學期行星匯入 Master Portal",
+              desc: "偵測為教學銀河專案，依本機 AGENTS.md 確認歸屬之第一層行星（sem11501 / cases / fincalc / sem11502 / theses / research）並同步登錄。",
+              beams: [
+                { from: "mp:sem11501:leadership", to: "mp:sem11501", color: "#60a5fa" },
+                { from: "mp:sem11501", to: "repo:master-portal", color: "#818cf8" }
+              ],
+              focus: "mp:sem11501"
             },
             {
-              title: "3/4 自動登錄 masterData 並推播部署",
+              title: "3/4 自動更新 masterData 並推播部署總入口",
               desc: "Antigravity 更新 master-portal/index.html 並 push，喚醒 Actions 產線重新建置總入口。",
               beams: [
                 { from: "antigravity", to: "repo:master-portal", color: "#38bdf8" },
@@ -1014,8 +1376,8 @@
               focus: "actions_hub"
             },
             {
-              title: "4/4 Master Portal 總入口即時更新完成",
-              desc: "教學總入口綠燈上線，學生可一站存取全部課程簡報與互動模擬器！",
+              title: "4/4 Master Portal 銀核與行星衛星系統即時同步完成",
+              desc: "教學總入口綠燈上線，學生可由 Master Portal 一站存取 6 大學期類別行星與 22 項課程／模擬器衛星！",
               beams: [{ from: "actions_hub", to: "repo:master-portal", color: "#818cf8" }],
               focus: "repo:master-portal"
             }
@@ -1153,12 +1515,20 @@
         return ARMS[armKey].coreLocalId === localId;
       }
 
+      function hexToRgba(hex, a) {
+        const [r, g, b] = hexToRgb(hex);
+        return `rgba(${r}, ${g}, ${b}, ${a})`;
+      }
+
       // Build each domain's own independent galaxy: flagship repo (or flagship local research cluster)
       // as the glowing core, remaining repos + local clusters orbiting evenly around that galaxy.
+      // Teaching Galaxy uses Master Portal's real hierarchy: Master Portal (core) -> Tier 1 (planets) -> Tier 2 (satellites).
       function buildRepoNodes(repoList) {
+        const prevNodes = state.repoNodes || {};
         const filtered = repoList.filter((r) => r.name !== "agent-galaxy");
         state.repos = filtered;
         state.repoNodes = {};
+        const repoByName = Object.fromEntries(filtered.map((r) => [r.name, r]));
         const byArm = { triathlon: [], teaching: [], travel: [], research: [] };
 
         filtered.forEach((r) => {
@@ -1175,6 +1545,122 @@
             if (diff !== 0) return diff;
             return new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0);
           });
+
+          if (armKey === "teaching") {
+            const mpRepo = repoByName["master-portal"] || FALLBACK_REPOS.find((r) => r.name === "master-portal");
+            if (mpRepo) {
+              state.repoNodes["repo:master-portal"] = {
+                id: "repo:master-portal",
+                kind: "repo",
+                armKey: "teaching",
+                repo: mpRepo,
+                isHub: true,
+                isCore: true,
+                isDraft: false,
+                name: "🎓 教學銀河銀核：Master Portal",
+                short: "🏛️ Master Portal",
+                role: mpRepo.description || "Master Portal | 115學年度 商管教學、實務個案與財務運算總門戶",
+                color: "#ffffff",
+                glow: arm.glow,
+                radius: 22,
+                spiralR: 0,
+                spiralTheta: arm.baseAngle,
+                pagesUrl: MP_PAGES
+              };
+            }
+
+            // Tier 1 Planets (學期／類別) + Tier 2 Satellites (子項目)
+            MASTER_PORTAL_SYSTEM.forEach((t1) => {
+              const t1Id = `mp:${t1.id}`;
+              const satIds = [];
+              const satCount = t1.satellites.length;
+              const useDualRing = Boolean(t1.outerMoonOrbit && satCount > 4);
+              const innerCount = useDualRing ? 4 : satCount;
+              const outerCount = useDualRing ? satCount - innerCount : 0;
+
+              t1.satellites.forEach((sat, sIdx) => {
+                const satId = `mp:${t1.id}:${sat.id}`;
+                satIds.push(satId);
+                const matchedRepo = sat.repoName ? repoByName[sat.repoName] || null : null;
+                const isOuter = useDualRing && sIdx >= innerCount;
+                const ringOrbit = isOuter ? t1.outerMoonOrbit : t1.moonOrbit;
+                const ringSpeed = isOuter ? 0.16 : (satCount === 1 ? 0.28 : 0.24);
+                const initAngle = isOuter
+                  ? ((sIdx - innerCount) * Math.PI * 2) / Math.max(1, outerCount) + 0.52
+                  : (sIdx * Math.PI * 2) / Math.max(1, innerCount) + 0.35;
+
+                state.repoNodes[satId] = {
+                  id: satId,
+                  kind: "mp_tier2",
+                  armKey: "teaching",
+                  parentId: t1Id,
+                  tier1: t1,
+                  sat,
+                  repo: matchedRepo,
+                  isHub: false,
+                  isCore: false,
+                  isPlaceholder: Boolean(sat.isPlaceholder),
+                  name: `🛰️ 子項目衛星：${sat.name}`,
+                  short: sat.short,
+                  role: sat.sub,
+                  color: sat.isPlaceholder ? "#94a3b8" : t1.color,
+                  glow: sat.isPlaceholder ? "rgba(148, 163, 184, 0.30)" : hexToRgba(t1.color, 0.52),
+                  radius: sat.isPlaceholder ? 5.2 : (matchedRepo ? 6.6 : 5.9),
+                  moonOrbit: ringOrbit,
+                  moonSpeed: ringSpeed,
+                  moonAngle: prevNodes[satId]?.moonAngle ?? initAngle,
+                  pagesUrl: sat.onlineUrl || null
+                };
+              });
+
+              state.repoNodes[t1Id] = {
+                id: t1Id,
+                kind: "mp_tier1",
+                armKey: "teaching",
+                tier1: t1,
+                satelliteIds: satIds,
+                isHub: false,
+                isCore: false,
+                name: `🪐 學期／類別行星：${t1.name}`,
+                short: t1.short,
+                role: t1.role,
+                color: t1.color,
+                glow: hexToRgba(t1.color, 0.52),
+                radius: t1.radius,
+                spiralR: t1.orbitR,
+                spiralTheta: t1.angle,
+                moonOrbit: t1.moonOrbit,
+                outerMoonOrbit: t1.outerMoonOrbit || null,
+                pagesUrl: MP_PAGES
+              };
+            });
+
+            // Auto-discovered future teaching repos not yet mapped into MASTER_PORTAL_SYSTEM
+            const unmappedTeaching = list.filter((r) => r.name !== "master-portal" && !MASTER_PORTAL_MAPPED_REPOS.has(r.name));
+            unmappedTeaching.forEach((repo, idx) => {
+              const id = `repo:${repo.name}`;
+              const theta = arm.baseAngle + (idx * Math.PI * 2) / Math.max(1, unmappedTeaching.length) + 0.3;
+              state.repoNodes[id] = {
+                id,
+                kind: "repo",
+                armKey: "teaching",
+                repo,
+                isHub: false,
+                isCore: false,
+                isDraft: false,
+                name: `🎓 新偵測教學星體：${repo.name}`,
+                short: getFriendlyRepoShort(repo.name),
+                role: repo.description || `${arm.name} 自動偵測專案儲存庫`,
+                color: tintColor(arm.color),
+                glow: arm.glow,
+                radius: 11.5,
+                spiralR: 186,
+                spiralTheta: theta,
+                pagesUrl: repo.has_pages !== false ? `https://${OWNER}.github.io/${repo.name}/` : null
+              };
+            });
+            return;
+          }
 
           const localForArm = LOCAL_CLUSTERS.filter((lc) => lc.armKey === armKey);
           const satelliteTotal =
@@ -1278,10 +1764,16 @@
       function renderArmLegends() {
         armLegendsEl.innerHTML = "";
         Object.values(ARMS).forEach((arm) => {
-          const count = Object.values(state.repoNodes).filter((n) => n.armKey === arm.id).length;
           const el = document.createElement("button");
           el.className = "legend-pill";
-          el.innerHTML = `<span class="swatch" style="background:${arm.color};box-shadow:0 0 8px ${arm.color};"></span>${arm.short} (${count})`;
+          if (arm.id === "teaching") {
+            const pCount = MASTER_PORTAL_SYSTEM.length;
+            const sCount = MASTER_PORTAL_SYSTEM.reduce((sum, t1) => sum + t1.satellites.length, 0);
+            el.innerHTML = `<span class="swatch" style="background:${arm.color};box-shadow:0 0 8px ${arm.color};"></span>${arm.short} (${pCount}星·${sCount}衛)`;
+          } else {
+            const count = Object.values(state.repoNodes).filter((n) => n.armKey === arm.id).length;
+            el.innerHTML = `<span class="swatch" style="background:${arm.color};box-shadow:0 0 8px ${arm.color};"></span>${arm.short} (${count})`;
+          }
           el.addEventListener("click", () => setCamera(arm.id));
           armLegendsEl.appendChild(el);
         });
@@ -1300,10 +1792,14 @@
 
       function focusNodeInCamera(id) {
         const pos = state.positions[id];
+        const node = getNodeById(id);
         if (!pos) return;
         state.activeCamKey = "";
         document.querySelectorAll("[data-cam]").forEach((b) => b.classList.remove("active"));
-        state.camTarget = { cx: pos.wx, cy: pos.wy, zoom: 1.55 };
+        let zoom = 1.55;
+        if (node?.kind === "mp_tier1") zoom = node.outerMoonOrbit ? 2.35 : 2.15;
+        else if (node?.kind === "mp_tier2") zoom = 2.5;
+        state.camTarget = { cx: pos.wx, cy: pos.wy, zoom };
       }
 
       function selectNode(id, switchToInspector = false) {
@@ -1318,6 +1814,149 @@
       function renderInspector() {
         const n = getNodeById(state.selectedId);
         if (!n) return;
+
+        if (n.kind === "mp_tier1") {
+          const t1 = n.tier1;
+          const satNodes = n.satelliteIds.map((sid) => state.repoNodes[sid]).filter(Boolean);
+          inspectorEl.innerHTML = `
+            <div class="card" style="border-color:${n.color}77;">
+              <div class="card-header">
+                <div class="card-title">
+                  <span style="width:11px;height:11px;border-radius:50%;background:${n.color};box-shadow:0 0 10px ${n.color};display:inline-block;"></span>
+                  ${t1.short}
+                </div>
+                <span class="tag edu">🪐 第一層行星 · 學期類別</span>
+              </div>
+              <div style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:10px;">${t1.role}</div>
+              <div class="kv-list">
+                <div class="kv-row"><div class="kv-key">完整類別</div><div class="kv-val">${t1.name}</div></div>
+                <div class="kv-row"><div class="kv-key">規模統計</div><div class="kv-val">${t1.badge}（${satNodes.length} 顆衛星）</div></div>
+                <div class="kv-row"><div class="kv-key">繞行銀核</div><div class="kv-val"><a href="#" id="btnJumpCoreMp" style="color:var(--cyan);text-decoration:none;">🏛️ Master Portal 總門戶 ↗</a></div></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                <button class="btn edu active" id="btnFocusPlanet" style="font-size:11.5px;padding:4px 9px;">🔭 聚焦行星與衛星群</button>
+                <a class="btn" href="${MP_PAGES}" target="_blank" rel="noopener" style="font-size:11.5px;padding:4px 9px;text-decoration:none;">🏛️ 開啟 Master Portal ↗</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🛰️ 繞行衛星（子項目）</div>
+                <span class="tag info">${satNodes.length} 顆</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                ${satNodes.map((sn) => `
+                  <div class="feed-item" data-insp-jump="${sn.id}">
+                    <div class="feed-top">
+                      <span>${sn.short}</span>
+                      <span class="tag ${sn.isPlaceholder ? "warn" : "edu"}">${sn.sat.badge}</span>
+                    </div>
+                    <div class="feed-meta">
+                      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sn.sat.sub}</span>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+
+          document.getElementById("btnFocusPlanet")?.addEventListener("click", () => focusNodeInCamera(n.id));
+          document.getElementById("btnJumpCoreMp")?.addEventListener("click", (e) => {
+            e.preventDefault();
+            selectNode("repo:master-portal", false);
+            focusNodeInCamera("repo:master-portal");
+          });
+          inspectorEl.querySelectorAll("[data-insp-jump]").forEach((el) => {
+            el.addEventListener("click", () => {
+              const id = el.dataset.inspJump;
+              selectNode(id, false);
+              focusNodeInCamera(id);
+            });
+          });
+          return;
+        }
+
+        if (n.kind === "mp_tier2") {
+          const t1 = n.tier1;
+          const sat = n.sat;
+          const runSlot = n.repo ? state.liveRuns[n.repo.name] : null;
+          const st = runStatusTag(runSlot?.latest);
+          const isDocx = Boolean(n.pagesUrl && n.pagesUrl.endsWith(".docx"));
+
+          inspectorEl.innerHTML = `
+            <div class="card" style="border-color:${n.color}77;">
+              <div class="card-header">
+                <div class="card-title">
+                  <span style="width:10px;height:10px;border-radius:50%;background:${n.color};box-shadow:0 0 10px ${n.color};display:inline-block;"></span>
+                  ${sat.short}
+                </div>
+                <span class="tag ${n.isPlaceholder ? "warn" : "info"}">${n.isPlaceholder ? "📌 規劃建置中" : "🛰️ 子項目衛星"}</span>
+              </div>
+              <div style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:10px;">${sat.sub}</div>
+              <div class="kv-list">
+                <div class="kv-row"><div class="kv-key">完整名稱</div><div class="kv-val">${sat.name}</div></div>
+                <div class="kv-row"><div class="kv-key">所屬行星</div><div class="kv-val"><a href="#" id="btnJumpParentT1" style="color:${t1.color};text-decoration:none;font-weight:700;">${t1.short}（第一層行星）</a></div></div>
+                <div class="kv-row"><div class="kv-key">標籤規模</div><div class="kv-val">${sat.badge}</div></div>
+                ${n.repo ? `
+                  <div class="kv-row"><div class="kv-key">獨立倉庫</div><div class="kv-val"><a href="${n.repo.html_url}" target="_blank" rel="noopener" style="color:#93c5fd;">${OWNER}/${n.repo.name} ↗</a></div></div>
+                  <div class="kv-row"><div class="kv-key">最後推送</div><div class="kv-val">${fmtTaipei(n.repo.pushed_at)}（${relativeTime(n.repo.pushed_at)}）</div></div>
+                ` : ""}
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                ${n.pagesUrl ? `<a class="btn edu active" href="${n.pagesUrl}" target="_blank" rel="noopener" style="font-size:11.5px;padding:4px 9px;text-decoration:none;">${isDocx ? "📥 下載規劃文件 ↗" : "🌐 開啟線上教材／工具 ↗"}</a>` : ""}
+                <button class="btn" id="btnFocusSat" style="font-size:11.5px;padding:4px 9px;">🔭 聚焦此衛星</button>
+                <a class="btn" href="${MP_PAGES}" target="_blank" rel="noopener" style="font-size:11.5px;padding:4px 9px;text-decoration:none;">🏛️ Master Portal ↗</a>
+              </div>
+            </div>
+
+            ${sat.highlights && sat.highlights.length ? `
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">📑 收錄內容與亮點</div>
+                  <span class="tag edu">${t1.short}</span>
+                </div>
+                <ul class="bullet-list">${sat.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
+              </div>
+            ` : ""}
+
+            ${n.repo ? `
+              <div class="card" style="border-color:${st.cls === 'err' ? 'rgba(239,68,68,0.6)' : 'rgba(56,189,248,0.3)'};">
+                <div class="card-header">
+                  <div class="card-title">📡 Actions / 部署狀態</div>
+                  <span class="tag ${st.cls}">${st.text}</span>
+                </div>
+                ${runSlot?.latest ? `
+                  <div class="kv-list">
+                    <div class="kv-row"><div class="kv-key">工作流</div><div class="kv-val">${runSlot.latest.name}</div></div>
+                    <div class="kv-row"><div class="kv-key">最近執行</div><div class="kv-val">${fmtTaipei(runSlot.latest.created_at)}（${relativeTime(runSlot.latest.created_at)}）</div></div>
+                    <div class="kv-row"><div class="kv-key">紀錄連結</div><div class="kv-val"><a href="${runSlot.latest.html_url}" target="_blank" rel="noopener" style="color:var(--cyan);">檢視 Run #${runSlot.latest.run_number} ↗</a></div></div>
+                  </div>
+                ` : `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span style="font-size:11.8px;color:var(--muted);">可按需即時查詢此課程網站的部署狀態</span>
+                    <button class="btn" id="btnProbeSatRepo" style="padding:4px 9px;font-size:11.5px;">🔍 即時查詢</button>
+                  </div>
+                `}
+              </div>
+            ` : ""}
+          `;
+
+          document.getElementById("btnJumpParentT1")?.addEventListener("click", (e) => {
+            e.preventDefault();
+            selectNode(n.parentId, false);
+            focusNodeInCamera(n.parentId);
+          });
+          document.getElementById("btnFocusSat")?.addEventListener("click", () => focusNodeInCamera(n.id));
+          const probeSatBtn = document.getElementById("btnProbeSatRepo");
+          if (probeSatBtn && n.repo) {
+            probeSatBtn.addEventListener("click", async () => {
+              probeSatBtn.textContent = "查詢中…";
+              await fetchSingleRepoRuns(n.repo.name);
+              renderInspector();
+            });
+          }
+          return;
+        }
 
         if (n.kind === "local") {
           const arm = ARMS[n.armKey];
@@ -1413,7 +2052,37 @@
                 </div>
               `}
             </div>
+
+            ${n.repo.name === "master-portal" ? `
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🪐 第一層行星（學期／類別）</div>
+                  <span class="tag edu">${MASTER_PORTAL_SYSTEM.length} 行星 · ${MASTER_PORTAL_SYSTEM.reduce((s, t) => s + t.satellites.length, 0)} 衛星</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  ${MASTER_PORTAL_SYSTEM.map((t1) => `
+                    <div class="feed-item" data-mp-jump="mp:${t1.id}">
+                      <div class="feed-top">
+                        <span><span class="sat-dot" style="display:inline-block;background:${t1.color};box-shadow:0 0 6px ${t1.color};margin-right:6px;"></span>${t1.short}</span>
+                        <span class="tag info">${t1.satellites.length} 顆衛星</span>
+                      </div>
+                      <div class="feed-meta">
+                        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t1.satellites.map((s) => s.short).join(" · ")}</span>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
           `;
+
+          inspectorEl.querySelectorAll("[data-mp-jump]").forEach((el) => {
+            el.addEventListener("click", () => {
+              const id = el.dataset.mpJump;
+              selectNode(id, false);
+              focusNodeInCamera(id);
+            });
+          });
 
           const probeBtn = document.getElementById("btnProbeRepo");
           if (probeBtn) {
@@ -1458,6 +2127,66 @@
       // --- Catalog Tab ---
       function renderCatalog() {
         const html = Object.values(ARMS).map((arm) => {
+          if (arm.id === "teaching") {
+            const mpNode = state.repoNodes["repo:master-portal"];
+            const mpSt = mpNode && state.liveRuns["master-portal"]?.latest ? runStatusTag(state.liveRuns["master-portal"].latest) : null;
+            const totalSats = MASTER_PORTAL_SYSTEM.reduce((sum, t1) => sum + t1.satellites.length, 0);
+            const extraRepos = Object.values(state.repoNodes).filter((n) => n.armKey === "teaching" && n.kind === "repo" && n.repo.name !== "master-portal");
+
+            return `
+              <div>
+                <div class="arm-section-title">
+                  <span style="color:${arm.color};">${arm.name}</span>
+                  <span>1 核 · ${MASTER_PORTAL_SYSTEM.length} 行星 · ${totalSats} 衛星</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+                  ${mpNode ? `
+                    <div class="feed-item" data-jump-node="repo:master-portal" style="border-color:rgba(129,140,248,0.45);background:rgba(30,27,75,0.42);">
+                      <div class="feed-top">
+                        <span>🏛️ Master Portal <span class="tag edu" style="margin-left:4px;">銀核 · 主站監控</span></span>
+                        ${mpSt ? `<span class="tag ${mpSt.cls}">${mpSt.text}</span>` : `<span class="tag">${relativeTime(mpNode.repo.pushed_at)}</span>`}
+                      </div>
+                      <div class="feed-meta">
+                        <span>master-portal</span>
+                        <span>${fmtTaipei(mpNode.repo.pushed_at)}</span>
+                      </div>
+                    </div>
+                  ` : ""}
+
+                  ${MASTER_PORTAL_SYSTEM.map((t1) => `
+                    <div class="feed-item" style="cursor:default;border-left:3px solid ${t1.color};">
+                      <div class="feed-top" data-jump-node="mp:${t1.id}" style="cursor:pointer;">
+                        <span>${t1.short} <span class="tag info" style="margin-left:4px;">第一層行星</span></span>
+                        <span class="tag">${t1.satellites.length} 顆衛星</span>
+                      </div>
+                      <div class="sat-chip-row">
+                        ${t1.satellites.map((sat) => `
+                          <button type="button" class="sat-chip" data-jump-node="mp:${t1.id}:${sat.id}" title="${sat.name}">
+                            <span class="sat-dot" style="background:${sat.isPlaceholder ? "#94a3b8" : t1.color};"></span>
+                            <span>${sat.short}</span>
+                          </button>
+                        `).join("")}
+                      </div>
+                    </div>
+                  `).join("")}
+
+                  ${extraRepos.map((n) => `
+                    <div class="feed-item" data-jump-node="${n.id}">
+                      <div class="feed-top">
+                        <span>${n.short} <span class="tag info" style="margin-left:4px;">新偵測專案</span></span>
+                        <span class="tag">${relativeTime(n.repo.pushed_at)}</span>
+                      </div>
+                      <div class="feed-meta">
+                        <span>${n.repo.name}</span>
+                        <span>${fmtTaipei(n.repo.pushed_at)}</span>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }
+
           const nodes = Object.values(state.repoNodes).filter((n) => n.armKey === arm.id);
           return `
             <div>
@@ -1502,7 +2231,8 @@
 
         catalogListEl.innerHTML = html;
         catalogListEl.querySelectorAll("[data-jump-node]").forEach((el) => {
-          el.addEventListener("click", () => {
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
             const id = el.dataset.jumpNode;
             selectNode(id, true);
             focusNodeInCamera(id);
@@ -1917,13 +2647,29 @@
           };
         });
 
-        // Repo stars rotating gently with their own galaxy's spiral arms
+        // Repo stars & Master Portal Tier 1 planets rotating gently with their own galaxy's spiral arms
         Object.values(state.repoNodes).forEach((n) => {
+          if (n.kind === "mp_tier2") return;
           const arm = ARMS[n.armKey];
           const theta = n.spiralTheta + state.galaxySpins[n.armKey];
           state.positions[n.id] = {
             wx: arm.center.x + Math.cos(theta) * n.spiralR,
             wy: arm.center.y + Math.sin(theta) * n.spiralR
+          };
+        });
+
+        // Master Portal Tier 2 satellites orbiting their parent Tier 1 planet
+        Object.values(state.repoNodes).forEach((n) => {
+          if (n.kind !== "mp_tier2") return;
+          if (state.orbitRunning && n.moonSpeed) {
+            n.moonAngle = (n.moonAngle + n.moonSpeed * dt) % (Math.PI * 2);
+          }
+          const p = state.positions[n.parentId];
+          if (!p) return;
+          state.positions[n.id] = {
+            wx: p.wx + Math.cos(n.moonAngle) * n.moonOrbit,
+            wy: p.wy + Math.sin(n.moonAngle) * n.moonOrbit,
+            parentPos: p
           };
         });
       }
@@ -1943,6 +2689,10 @@
         if (id.startsWith("repo:")) {
           const repoName = id.slice(5);
           return state.liveRuns[repoName]?.overall || "ok";
+        }
+        const node = state.repoNodes[id];
+        if (node?.kind === "mp_tier2" && node.repo) {
+          return state.liveRuns[node.repo.name]?.overall || "ok";
         }
         return "ok";
       }
@@ -2087,15 +2837,27 @@
           ctx.drawImage(tex, -drawSpan / 2, -drawSpan / 2, drawSpan, drawSpan);
           ctx.restore();
 
-          // 銀河外圍微光環
+          // 銀河外圍微光環（教學銀河改繪 Master Portal 第一層行星雙軌道）
           ctx.save();
-          [128, 208].forEach((rWorld) => {
-            ctx.beginPath();
-            ctx.strokeStyle = "rgba(148, 163, 184, 0.05)";
-            ctx.lineWidth = 0.8;
-            ctx.arc(cp.x, cp.y, rWorld * tf.scale, 0, Math.PI * 2);
-            ctx.stroke();
-          });
+          if (arm.id === "teaching") {
+            [114, 146].forEach((rWorld) => {
+              ctx.beginPath();
+              ctx.strokeStyle = "rgba(129, 140, 248, 0.22)";
+              ctx.setLineDash([3, 6]);
+              ctx.lineWidth = 0.9;
+              ctx.arc(cp.x, cp.y, rWorld * tf.scale, 0, Math.PI * 2);
+              ctx.stroke();
+            });
+            ctx.setLineDash([]);
+          } else {
+            [128, 208].forEach((rWorld) => {
+              ctx.beginPath();
+              ctx.strokeStyle = "rgba(148, 163, 184, 0.05)";
+              ctx.lineWidth = 0.8;
+              ctx.arc(cp.x, cp.y, rWorld * tf.scale, 0, Math.PI * 2);
+              ctx.stroke();
+            });
+          }
           ctx.restore();
 
           // 銀河名牌：朝向星系團外側，避免與銀心重疊
@@ -2167,19 +2929,94 @@
         }
         ctx.restore();
 
+        // Master Portal Teaching Galaxy: spokes to Tier 1 Planets & Satellite Orbit Rings
+        const selectedNodeObj = getNodeById(state.selectedId);
+        const hoveredNodeObj = getNodeById(state.hoveredId);
+        const activeTier1Id =
+          selectedNodeObj?.kind === "mp_tier1" ? selectedNodeObj.id :
+          selectedNodeObj?.kind === "mp_tier2" ? selectedNodeObj.parentId : null;
+        const hoveredTier1Id =
+          hoveredNodeObj?.kind === "mp_tier1" ? hoveredNodeObj.id :
+          hoveredNodeObj?.kind === "mp_tier2" ? hoveredNodeObj.parentId : null;
+
+        const mpCorePos = state.positions["repo:master-portal"];
+        if (mpCorePos) {
+          const mpS = tf.toScreen(mpCorePos.wx, mpCorePos.wy);
+          ctx.save();
+          Object.values(state.repoNodes).forEach((n) => {
+            if (n.kind !== "mp_tier1") return;
+            const pPos = state.positions[n.id];
+            if (!pPos) return;
+            const pS = tf.toScreen(pPos.wx, pPos.wy);
+            const isHighlighted = activeTier1Id === n.id || hoveredTier1Id === n.id;
+
+            // Radial tether from Master Portal core to Tier 1 planet
+            ctx.beginPath();
+            ctx.strokeStyle = n.color;
+            ctx.globalAlpha = isHighlighted ? 0.52 : 0.14;
+            ctx.setLineDash([2, 5]);
+            ctx.lineWidth = isHighlighted ? 1.3 : 0.85;
+            ctx.moveTo(mpS.x, mpS.y);
+            ctx.lineTo(pS.x, pS.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Satellite orbit ring(s) around each Tier 1 planet
+            const rings = n.outerMoonOrbit ? [n.moonOrbit, n.outerMoonOrbit] : [n.moonOrbit];
+            rings.forEach((mr, idx) => {
+              ctx.beginPath();
+              ctx.strokeStyle = n.color;
+              ctx.globalAlpha = isHighlighted ? (idx === 0 ? 0.56 : 0.44) : (idx === 0 ? 0.24 : 0.17);
+              ctx.lineWidth = isHighlighted ? 1.15 : 0.8;
+              ctx.arc(pS.x, pS.y, mr * tf.scale, 0, Math.PI * 2);
+              ctx.stroke();
+            });
+          });
+
+          // Highlight tether from active/hovered satellite to its parent planet
+          [state.hoveredId, state.selectedId].forEach((sid) => {
+            if (!sid) return;
+            const sn = state.repoNodes[sid];
+            if (sn?.kind !== "mp_tier2") return;
+            const sPos = state.positions[sid];
+            if (!sPos?.parentPos) return;
+            const sS = tf.toScreen(sPos.wx, sPos.wy);
+            const pS = tf.toScreen(sPos.parentPos.wx, sPos.parentPos.wy);
+            ctx.beginPath();
+            ctx.strokeStyle = sn.color;
+            ctx.globalAlpha = 0.65;
+            ctx.lineWidth = 1.15;
+            ctx.moveTo(pS.x, pS.y);
+            ctx.lineTo(sS.x, sS.y);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
         // Beams
         getActiveBeams().forEach((b) => drawBeam(b, t, tf));
 
-        // Draw ALL Celestial Nodes (Core + Dynamically Discovered Repos)
-        allNodesList().forEach((n) => {
+        // Draw ALL Celestial Nodes in clean z-order (satellites -> repos -> tier1 planets -> cores -> hovered/selected)
+        const nodeZRank = (n) => {
+          if (state.selectedId === n.id) return 6;
+          if (state.hoveredId === n.id) return 5;
+          if (n.kind === "nucleus" || n.isCore || n.isHub || n.kind === "agent") return 4;
+          if (n.kind === "mp_tier1") return 3;
+          if (n.kind === "mp_tier2") return 1;
+          return 2;
+        };
+
+        allNodesList().sort((a, b) => nodeZRank(a) - nodeZRank(b)).forEach((n) => {
           const pos = state.positions[n.id];
           if (!pos) return;
           const sp = tf.toScreen(pos.wx, pos.wy);
-          const rad = Math.max(6.5, n.radius * tf.scale);
+          const isSat = n.kind === "mp_tier2";
+          const isTier1 = n.kind === "mp_tier1";
+          const rad = Math.max(isSat ? 4.0 : 6.5, n.radius * tf.scale);
           const alertLvl = getNodeAlertLevel(n.id);
           const isSelected = state.selectedId === n.id;
           const isHovered = state.hoveredId === n.id;
-          const monitored = n.id === "actions_hub" || (n.kind === "repo" && state.liveRuns[n.repo.name]?.latest);
+          const monitored = n.id === "actions_hub" || ((n.kind === "repo" || isSat) && n.repo && state.liveRuns[n.repo.name]?.latest);
 
           ctx.save();
 
@@ -2207,19 +3044,20 @@
             ctx.strokeStyle = isSelected ? "#ffffff" : `${n.color}cc`;
             ctx.lineWidth = isSelected ? 2.1 : 1.4;
             ctx.setLineDash(isSelected ? [] : [4, 4]);
-            ctx.arc(sp.x, sp.y, rad + 6, 0, Math.PI * 2);
+            ctx.arc(sp.x, sp.y, rad + (isSat ? 4 : 6), 0, Math.PI * 2);
             ctx.stroke();
             ctx.setLineDash([]);
           }
 
           // Aura
           const auraColor = alertLvl === "err" ? "rgba(239,68,68,0.68)" : n.glow;
-          const aura = ctx.createRadialGradient(sp.x, sp.y, rad * 0.2, sp.x, sp.y, rad * 2.4);
+          const auraSpan = isSat ? rad * 2.1 : rad * 2.4;
+          const aura = ctx.createRadialGradient(sp.x, sp.y, rad * 0.2, sp.x, sp.y, auraSpan);
           aura.addColorStop(0, auraColor);
           aura.addColorStop(1, "rgba(0,0,0,0)");
           ctx.fillStyle = aura;
           ctx.beginPath();
-          ctx.arc(sp.x, sp.y, rad * 2.4, 0, Math.PI * 2);
+          ctx.arc(sp.x, sp.y, auraSpan, 0, Math.PI * 2);
           ctx.fill();
 
           const bodyColor = alertLvl === "err" ? "#ef4444" : n.color;
@@ -2235,6 +3073,14 @@
             ctx.ellipse(0, 0, rad * 1.75, rad * 0.56, 0, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
+          } else if (isTier1) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.strokeStyle = `${bodyColor}80`;
+            ctx.lineWidth = 1.05;
+            ctx.arc(sp.x, sp.y, rad + 3.2, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
           } else if (n.isLocal) {
             ctx.save();
             ctx.beginPath();
@@ -2246,7 +3092,7 @@
             ctx.restore();
           }
 
-          // Planet Body
+          // Planet / Satellite Body
           const grad = ctx.createRadialGradient(sp.x - rad * 0.32, sp.y - rad * 0.32, rad * 0.1, sp.x, sp.y, rad);
           grad.addColorStop(0, "#ffffff");
           grad.addColorStop(0.35, bodyColor);
@@ -2287,20 +3133,62 @@
             ctx.fillStyle = dotColor;
             ctx.strokeStyle = "#020510";
             ctx.lineWidth = 2;
-            ctx.arc(sp.x + rad * 0.72, sp.y - rad * 0.72, Math.max(3.8, 4.6 * tf.scale), 0, Math.PI * 2);
+            ctx.arc(sp.x + rad * 0.72, sp.y - rad * 0.72, Math.max(3.2, (isSat ? 3.5 : 4.6) * tf.scale), 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
           }
 
-          // Label
-          const fontSize = Math.max(9.5, (n.kind === "nucleus" || n.isHub ? 12 : 10.5) * Math.min(tf.scale * 1.1, 1.25));
-          ctx.font = `${isSelected || n.isHub ? "700" : "600"} ${fontSize}px "Microsoft JhengHei", sans-serif`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "top";
-          ctx.fillStyle = isSelected ? "#ffffff" : (n.isHub || n.kind !== "repo" ? "#e2e8f0" : "#cbd5e1");
-          ctx.shadowColor = "rgba(2, 5, 16, 0.96)";
-          ctx.shadowBlur = 7;
-          ctx.fillText(n.short, sp.x, sp.y + rad + 6);
+          // Label (zoom-aware & radially fanned outward for Tier 2 satellites to avoid overlaps)
+          if (isSat) {
+            const parentFocused = activeTier1Id === n.parentId || hoveredTier1Id === n.parentId;
+            const satTotal = n.tier1.satellites.length;
+            let labelAlpha = 0;
+            if (isSelected || isHovered) labelAlpha = 1;
+            else if (parentFocused) labelAlpha = 0.94;
+            else if (satTotal <= 4) labelAlpha = Math.max(0, Math.min(0.86, (state.cam.zoom - 1.28) / 0.24));
+            else labelAlpha = Math.max(0, Math.min(0.88, (state.cam.zoom - 1.82) / 0.35));
+
+            if (labelAlpha > 0.04) {
+              const satFontSize = Math.max(8.8, Math.min(11.2, 8.2 * Math.sqrt(Math.max(0.7, tf.scale))));
+              ctx.globalAlpha = labelAlpha;
+              ctx.font = `${isSelected || isHovered ? "700" : "600"} ${satFontSize}px "Microsoft JhengHei", sans-serif`;
+              ctx.fillStyle = isSelected || isHovered ? "#ffffff" : (n.isPlaceholder ? "#94a3b8" : "#e2e8f0");
+              ctx.shadowColor = "rgba(2, 5, 16, 0.98)";
+              ctx.shadowBlur = 7;
+
+              const ang = n.moonAngle || 0;
+              const cxDir = Math.cos(ang);
+              const cyDir = Math.sin(ang);
+              let lx = sp.x, ly = sp.y;
+              if (cxDir > 0.28) {
+                ctx.textAlign = "left";
+                ctx.textBaseline = "middle";
+                lx = sp.x + rad + 5;
+              } else if (cxDir < -0.28) {
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                lx = sp.x - rad - 5;
+              } else if (cyDir < 0) {
+                ctx.textAlign = "center";
+                ctx.textBaseline = "bottom";
+                ly = sp.y - rad - 4;
+              } else {
+                ctx.textAlign = "center";
+                ctx.textBaseline = "top";
+                ly = sp.y + rad + 4;
+              }
+              ctx.fillText(n.short, lx, ly);
+            }
+          } else {
+            const fontSize = Math.max(9.5, (n.kind === "nucleus" || n.isHub ? 12 : isTier1 ? 11 : 10.5) * Math.min(tf.scale * 1.1, 1.25));
+            ctx.font = `${isSelected || n.isHub || isTier1 ? "700" : "600"} ${fontSize}px "Microsoft JhengHei", sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "top";
+            ctx.fillStyle = isSelected ? "#ffffff" : (isTier1 || n.isHub || n.kind !== "repo" ? "#e2e8f0" : "#cbd5e1");
+            ctx.shadowColor = "rgba(2, 5, 16, 0.96)";
+            ctx.shadowBlur = 7;
+            ctx.fillText(n.short, sp.x, sp.y + rad + 6);
+          }
 
           ctx.restore();
         });
@@ -2319,7 +3207,9 @@
           if (!pos) continue;
           const sp = tf.toScreen(pos.wx, pos.wy);
           const d = Math.hypot(sx - sp.x, sy - sp.y);
-          const hitR = Math.max(n.radius * tf.scale + 10, 19);
+          const hitR = n.kind === "mp_tier2"
+            ? Math.max(n.radius * tf.scale + 6, 12)
+            : Math.max(n.radius * tf.scale + 10, 19);
           if (d <= hitR && d < bestDist) { best = n.id; bestDist = d; }
         }
         return best;
@@ -2359,10 +3249,18 @@
         }
       });
 
+      canvas.addEventListener("dblclick", (e) => {
+        const hit = hitNode(e.clientX, e.clientY);
+        if (hit) {
+          selectNode(hit, true);
+          focusNodeInCamera(hit);
+        }
+      });
+
       canvas.addEventListener("wheel", (e) => {
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.12 : 0.89;
-        state.camTarget.zoom = Math.max(0.65, Math.min(2.8, state.camTarget.zoom * factor));
+        state.camTarget.zoom = Math.max(0.65, Math.min(3.8, state.camTarget.zoom * factor));
       }, { passive: false });
 
       // Main loop
