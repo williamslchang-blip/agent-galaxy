@@ -552,7 +552,7 @@
               <span class="tag edu">僅教學銀河納入</span>
             </div>
             <ul class="bullet-list">
-              <li><strong>🎓 教學銀河（Master Portal 星系）</strong>：以 <span class="code-chip">master-portal</span> 為銀核，5 大「學期／類別」為第一層行星、21 個「子項目」為衛星；教學課程／個案／模擬器 push 後主動同步整合。</li>
+              <li><strong>🎓 教學銀河（Master Portal 星系）</strong>：以 <span class="code-chip">master-portal</span> 為銀核，5 大「學期／類別」為第一層行星、25 個「子項目」為衛星；教學課程／個案／模擬器 push 後主動同步整合。</li>
               <li><strong>🔬 學術研究與探索銀河</strong>：觀光餐旅與五大財金頂刊圖譜、2027 國科會計畫、ESG 漂綠等學術研究專案專屬於此銀河，<strong>不列入 Master Portal 教學總入口</strong>。</li>
               <li><strong>🏊 三鐵銀河</strong>（如 <span class="code-chip">tp-ironman-dashboard</span>）與 <strong>✈️ 旅遊銀河</strong>（如 <span class="code-chip">travel-collection</span>、<span class="code-chip">hanoi-travel-guide</span>）皆屬個人生活專案，<strong>不整合進 Master Portal、不跳整合提醒</strong>。</li>
             </ul>
@@ -627,7 +627,7 @@
           spinSpeed: -0.038,
           coreRepo: "master-portal",
           agentOwner: "本機 Antigravity 主導開發並同步登錄 Master Portal（學期類別為第一層行星、子項目為衛星）",
-          portalRule: "✅ 教學銀河（以 Master Portal 為銀核，5 大學期類別為第一層行星、21 個子項目為衛星）"
+          portalRule: "✅ 教學銀河（以 Master Portal 為銀核，5 大學期類別為第一層行星、25 個子項目為衛星）"
         },
         travel: {
           id: "travel",
@@ -679,8 +679,8 @@
           id: "sem11501",
           short: "🎓 11501 學期課程",
           name: "11501 學期課程主控台",
-          badge: "3 堂課 · 51 單元",
-          role: "115學年度第一學期主力課程：EMBA 領導與管理（含4大財務個案）、企業倫理與永續、大一管理探索二NEW",
+          badge: "3 堂課 · 53 單元",
+          role: "115學年度第一學期主力課程：EMBA 領導與管理（含6大財務個案）、企業倫理與永續、大一管理探索二NEW",
           color: "#38bdf8",
           orbitR: 142,
           angle: -0.25,
@@ -691,13 +691,13 @@
               id: "leadership",
               short: "👑 領導與管理",
               name: "11501 領導與管理",
-              badge: "EMBA 碩專 · 15 單元",
-              sub: "EMBA 碩士在職專班 · 11 主題 ＋ 4 大實務財務個案",
+              badge: "EMBA 碩專 · 17 單元",
+              sub: "EMBA 碩士在職專班 · 11 主題 ＋ 6 大實務財務個案",
               repoName: "11501-leadership-and-management",
               onlineUrl: LEAD_PAGES,
               highlights: [
                 "W02–W16：從管理者到領導者、領導風格、情境領導、激勵、溝通、團隊、衝突談判、權力政治、決策偏誤、EQ、變革領導",
-                "Case 01–04：翔鷹航太、Hubbard Computer、Stephenson Real Estate、Piepkorn Manufacturing"
+                "Case 01–06：翔鷹航太、Hubbard Computer、Stephenson Real Estate、Piepkorn Manufacturing、Webb Corporation、Howlett Industries"
               ]
             },
             {
@@ -770,13 +770,13 @@
           id: "cases",
           short: "💼 實務財務個案",
           name: "實務財務個案教學庫",
-          badge: "4 大個案 · 9 單元",
+          badge: "6 大個案 · 15 單元",
           role: "本土航太與哈佛商學院經典財務個案全套教材：簡報網站、互動財務模型、Excel、解析與理論講義",
           color: "#fb7185",
           orbitR: 144,
           angle: 2.26,
           radius: 13,
-          moonOrbit: 36,
+          moonOrbit: 39,
           satellites: [
             {
               id: "case1",
@@ -821,6 +821,28 @@
               highlights: [
                 "全套資源：簡報網站、互動模型、Excel、個案解析講義 ＋ 14 章營運資金理論講義"
               ]
+            },
+            {
+              id: "case5",
+              short: "🏦 個案5 Webb",
+              name: "財務個案 5：Webb Corporation",
+              badge: "現金管理 · 集中銀行",
+              sub: "6.0→2.5 天收款浮差釋放 $2.702M、區域鎖箱系統、Wire vs. ACH 無差異點與商業道德",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案5/index.html")}`,
+              highlights: [
+                "全套資源：28頁簡報網站、互動模型、6表Excel、個案解析講義 ＋ 14 章現金管理理論講義"
+              ]
+            },
+            {
+              id: "case6",
+              short: "🧾 個案6 Howlett",
+              name: "財務個案 6：Howlett Industries",
+              badge: "信用政策 · 應收帳款",
+              sub: "商業信用邊際增量分析、永續 NPV (+$59.92M)、老客骨牌延帳效應與 5C 風控架構",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案6/index.html")}`,
+              highlights: [
+                "全套資源：28頁簡報網站、互動模型、6表Excel、個案解析講義 ＋ 14 章商業信用理論講義"
+              ]
             }
           ]
         },
@@ -864,14 +886,14 @@
           id: "fincalc",
           short: "🧮 財務計算分析",
           name: "財務計算分析",
-          badge: "10 大互動模型",
-          role: "商管與通識財務決策互動試算平台：涵蓋氣候轉型、WACC、MM稅盾、現金預算、不動產與個人理財等 10 大模組",
+          badge: "12 大互動模型",
+          role: "商管與通識財務決策互動試算平台：涵蓋氣候轉型、WACC、MM稅盾、現金預算、集中銀行、信用政策與個人理財等 12 大模組",
           color: "#fbbf24",
           orbitR: 150,
           angle: 4.78,
           radius: 14,
           moonOrbit: 28,
-          outerMoonOrbit: 45,
+          outerMoonOrbit: 46,
           satellites: [
             {
               id: "climate",
@@ -936,6 +958,24 @@
               sub: "滾動現金預算、短期自動調度與原紙通膨壓力測試互動模擬",
               onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_互動式財務模型.html")}`,
               highlights: ["安全現金門檻、DSO 天數、設備租賃與 75% 紙漿通膨壓力測試"]
+            },
+            {
+              id: "webb_cash_management",
+              short: "🏦 現金浮差鎖箱",
+              name: "Webb Corporation 現金管理與集中銀行模型",
+              badge: "哈佛商院 · 集中銀行",
+              sub: "收款浮差釋放、Wire vs. ACH 無差異交叉曲線與降息翻轉模擬",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案5/財務個案5_Webb_Corporation_互動式財務模型.html")}`,
+              highlights: ["單筆無差異點 T*=$98,550、2% 降息翻轉測試與 Same-Day ACH 升級模擬"]
+            },
+            {
+              id: "howlett_credit_policy",
+              short: "🧾 信用政策壓力",
+              name: "Howlett Industries 信用政策與應收帳款模型",
+              badge: "哈佛商院 · 商業信用",
+              sub: "四大方案增量 NPV、4.19%/6.44% 壞帳雙臨界曲線與停滯性通膨測試",
+              onlineUrl: `${LEAD_PAGES}${encodeRelPath("財務個案/財務個案6/財務個案6_Howlett_Industries_互動式財務模型.html")}`,
+              highlights: ["壞帳率與變動成本即時滑桿、方案三 vs 方案二雙臨界曲線動態連動"]
             },
             {
               id: "personal_finance",
@@ -1324,7 +1364,7 @@
             },
             {
               title: "2/4 命中教學規則 → 經由第一層學期行星匯入 Master Portal",
-              desc: "偵測為教學銀河專案，依本機 AGENTS.md 確認歸屬之第一層行星（sem11501 / cases / fincalc / sem11502 / theses / research）並同步登錄。",
+              desc: "偵測為教學銀河專案，依本機 AGENTS.md 確認歸屬之第一層行星（sem11501 / cases / fincalc / sem11502 / theses）並同步登錄。",
               beams: [
                 { from: "mp:sem11501:leadership", to: "mp:sem11501", color: "#60a5fa" },
                 { from: "mp:sem11501", to: "repo:master-portal", color: "#818cf8" }
@@ -1342,7 +1382,7 @@
             },
             {
               title: "4/4 Master Portal 銀核與行星衛星系統即時同步完成",
-              desc: "教學總入口綠燈上線，學生可由 Master Portal 一站存取 5 大學期類別行星與 21 項課程／模擬器衛星！",
+              desc: "教學總入口綠燈上線，學生可由 Master Portal 一站存取 5 大學期類別行星與 25 項課程／模擬器衛星！",
               beams: [{ from: "actions_hub", to: "repo:master-portal", color: "#818cf8" }],
               focus: "repo:master-portal"
             }
@@ -2233,9 +2273,160 @@
         return runs;
       }
 
-      async function syncGalaxyLive() {
-        setGlobalStatus("warn", "掃描銀河全專案中…");
+      // --- Live Master Portal Auto-Sync (自動從 master-portal/index.html 即時同步行星與衛星) ---
+      function extractJsObjectLiteral(source, varName) {
+        const markerRe = new RegExp(`(?:const|let|var)\\s+${varName}\\s*=\\s*\\{`);
+        const m = markerRe.exec(source);
+        if (!m) return null;
+        let i = m.index + m[0].length - 1;
+        let depth = 0, inStr = null, escaped = false, inLineComment = false, inBlockComment = false;
+        const start = i;
+        for (; i < source.length; i++) {
+          const ch = source[i], next = source[i + 1];
+          if (inLineComment) { if (ch === "\n") inLineComment = false; continue; }
+          if (inBlockComment) { if (ch === "*" && next === "/") { inBlockComment = false; i++; } continue; }
+          if (inStr) {
+            if (escaped) { escaped = false; continue; }
+            if (ch === "\\") { escaped = true; continue; }
+            if (ch === inStr) inStr = null;
+            continue;
+          }
+          if (ch === "/" && next === "/") { inLineComment = true; i++; continue; }
+          if (ch === "/" && next === "*") { inBlockComment = true; i++; continue; }
+          if (ch === "'" || ch === '"' || ch === "`") { inStr = ch; continue; }
+          if (ch === "{") depth++;
+          else if (ch === "}") {
+            depth--;
+            if (depth === 0) return source.slice(start, i + 1);
+          }
+        }
+        return null;
+      }
+
+      function resolveMasterPortalUrl(rawPath, subId, pagesBaseMap) {
+        if (!rawPath) return null;
+        if (rawPath.startsWith("http://") || rawPath.startsWith("https://")) return rawPath;
+        const base = (pagesBaseMap && pagesBaseMap[subId]) || MP_PAGES;
+        let clean = rawPath;
+        if (clean.startsWith("11501 領導與管理/")) clean = clean.slice("11501 領導與管理/".length);
+        else if (clean.startsWith("11501 企業倫理與永續經營/")) clean = clean.slice("11501 企業倫理與永續經營/".length);
+        else if (clean.startsWith("11501 管理探索二NEW/")) clean = clean.slice("11501 管理探索二NEW/".length);
+        else if (clean.startsWith("四次工業革命/")) return `${MP_PAGES}${encodeRelPath(clean)}`;
+        return `${base}${encodeRelPath(clean)}`;
+      }
+
+      function inferAutoEmoji(t1Id, sub) {
+        const text = `${sub.id || ""} ${sub.name || ""} ${sub.shortName || ""}`;
+        if (t1Id === "cases") return "📁";
+        if (t1Id === "fincalc") return "🧮";
+        if (t1Id === "sem11501") return "📘";
+        if (t1Id === "sem11502") return "🌱";
+        if (t1Id === "theses") return "📚";
+        return /案例|個案/.test(text) ? "💼" : "🛰️";
+      }
+
+      async function syncMasterPortalLive() {
+        const candidates = [];
+        if (window.location.protocol.startsWith("http") && window.location.hostname.endsWith("github.io")) {
+          candidates.push(`${MP_PAGES}index.html`);
+        }
+        candidates.push(`${MP_RAW}index.html`);
+
+        let html = null;
+        for (const url of candidates) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (res.ok) { html = await res.text(); break; }
+          } catch (_) {}
+        }
+        if (!html) return false;
+
+        const dataLit = extractJsObjectLiteral(html, "masterData");
+        const baseLit = extractJsObjectLiteral(html, "GITHUB_PAGES_BASE");
+        if (!dataLit) return false;
+
+        let liveMasterData = null, livePagesBase = {};
         try {
+          liveMasterData = new Function(`return (${dataLit});`)();
+          if (baseLit) livePagesBase = new Function(`return (${baseLit});`)();
+        } catch (_) {
+          return false;
+        }
+        if (!liveMasterData || typeof liveMasterData !== "object") return false;
+
+        // Enforce strict galaxy isolation: 'research' belongs ONLY in 🔬 學術研究與探索銀河
+        const BLOCKED_TIER1 = new Set(["research"]);
+        const existingT1Map = Object.fromEntries(MASTER_PORTAL_SYSTEM.map((t1) => [t1.id, t1]));
+        let changed = false;
+
+        Object.entries(liveMasterData).forEach(([t1Key, liveT1]) => {
+          if (BLOCKED_TIER1.has(t1Key) || !liveT1 || !liveT1.subCategories) return;
+          const targetT1 = existingT1Map[t1Key];
+          if (!targetT1) return;
+
+          const existingSatMap = Object.fromEntries(targetT1.satellites.map((s) => [s.id, s]));
+          const liveSubs = Object.values(liveT1.subCategories);
+          const totalItems = liveSubs.reduce((sum, s) => sum + ((s.items && s.items.length) || 0), 0);
+
+          const rebuiltSats = liveSubs.map((sub) => {
+            const prev = existingSatMap[sub.id];
+            const firstItem = (sub.items && sub.items[0]) || {};
+            const isPlaceholder = Boolean(sub.items && sub.items.length && sub.items.every((it) => it.isPlaceholder));
+            const rawUrl = sub.homeUrl || firstItem.html || firstItem.interactiveTool || "";
+            const resolvedUrl = isPlaceholder ? (prev?.onlineUrl || null) : resolveMasterPortalUrl(rawUrl, sub.id, livePagesBase);
+
+            if (prev) {
+              return {
+                ...prev,
+                name: sub.name || prev.name,
+                sub: sub.sub || prev.sub,
+                onlineUrl: resolvedUrl || prev.onlineUrl,
+                isPlaceholder
+              };
+            }
+            changed = true;
+            const label = sub.shortName || sub.name || sub.id;
+            return {
+              id: sub.id,
+              short: `${inferAutoEmoji(t1Key, sub)} ${label}`,
+              name: sub.name || label,
+              badge: sub.badge || `${(sub.items || []).length} 單元`,
+              sub: sub.sub || firstItem.desc || "",
+              onlineUrl: resolvedUrl,
+              isPlaceholder,
+              highlights: (sub.items || []).slice(0, 3).map((it) => `${it.code}：${it.title}`)
+            };
+          });
+
+          if (rebuiltSats.length !== targetT1.satellites.length) changed = true;
+          targetT1.satellites = rebuiltSats;
+
+          if (t1Key === "cases") {
+            targetT1.badge = `${rebuiltSats.length} 大個案 · ${totalItems} 單元`;
+            if (rebuiltSats.length > 5 && targetT1.moonOrbit < 39) targetT1.moonOrbit = 39;
+          } else if (t1Key === "fincalc") {
+            targetT1.badge = `${rebuiltSats.length} 大互動模型`;
+            if (rebuiltSats.length > 10 && (!targetT1.outerMoonOrbit || targetT1.outerMoonOrbit < 46)) targetT1.outerMoonOrbit = 46;
+          } else if (t1Key === "sem11501") {
+            targetT1.badge = `${rebuiltSats.length} 堂課 · ${totalItems} 單元`;
+          }
+        });
+
+        // Update live satellite count text in governance rules if synced
+        const totalSats = MASTER_PORTAL_SYSTEM.reduce((sum, t1) => sum + t1.satellites.length, 0);
+        ARMS.teaching.portalRule = `✅ 教學銀河（自動同步 Master Portal：${MASTER_PORTAL_SYSTEM.length} 大學期類別行星、${totalSats} 個子項目衛星）`;
+        return changed || true;
+      }
+
+      async function syncGalaxyLive() {
+        setGlobalStatus("warn", "掃描銀河全專案與 Master Portal 中…");
+        try {
+          // 0. Live-sync Teaching Galaxy planets & satellites directly from master-portal/index.html
+          const mpSynced = await syncMasterPortalLive();
+          if (mpSynced) {
+            buildRepoNodes(state.repos.length ? state.repos : FALLBACK_REPOS);
+          }
+
           // 1. Auto-discover ALL public repos under williamslchang-blip
           const reposRes = await fetch(`https://api.github.com/users/${OWNER}/repos?sort=updated&per_page=100`, {
             headers: { Accept: "application/vnd.github+json" }
