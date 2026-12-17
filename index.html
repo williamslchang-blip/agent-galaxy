@@ -587,6 +587,7 @@
         <span id="rateInfo">API: 等待回應</span>
         <div class="footer-links">
           <a href="https://williamslchang-blip.github.io/tp-ironman-dashboard/" target="_blank" rel="noopener">🏊鐵人↗</a>
+          <a href="https://williamslchang-blip.github.io/ironman-course-predictor/" target="_blank" rel="noopener">⏱️預估↗</a>
           <a href="https://williamslchang-blip.github.io/travel-collection/" target="_blank" rel="noopener">✈️旅遊↗</a>
           <a href="https://williamslchang-blip.github.io/master-portal/" target="_blank" rel="noopener">🎓總入口↗</a>
         </div>
@@ -661,7 +662,7 @@
       };
 
       // Primary flagship hubs whose GitHub Actions we monitor every refresh
-      const MONITORED_REPOS = ["tp-ironman-dashboard", "master-portal", "travel-collection"];
+      const MONITORED_REPOS = ["tp-ironman-dashboard", "ironman-course-predictor", "master-portal", "travel-collection"];
 
       function encodeRelPath(p) {
         const [rawPath, hash] = String(p).split("#");
@@ -1100,7 +1101,7 @@
         { name: "11501-management-discovery-2", description: "11501 管理探索二", pushed_at: "2026-11-29T10:56:29Z", html_url: `https://github.com/${OWNER}/11501-management-discovery-2`, has_pages: true },
         { name: "11501-business-ethics-sustainability", description: "11501 企業倫理與永續經營", pushed_at: "2026-11-08T13:35:00Z", html_url: `https://github.com/${OWNER}/11501-business-ethics-sustainability`, has_pages: true },
         { name: "stock-investment-analysis", description: "股票投資分析與財務試算工具", pushed_at: "2026-10-27T12:41:54Z", html_url: `https://github.com/${OWNER}/stock-investment-analysis`, has_pages: true },
-        { name: "ironman-course-predictor", description: "PACE ATLAS | 226/113 triathlon course analysis and race time scenarios", pushed_at: "2026-10-23T13:24:36Z", html_url: `https://github.com/${OWNER}/ironman-course-predictor`, has_pages: true },
+        { name: "ironman-course-predictor", description: "三項鐵人 AI 賽道氣象解析與多模型動態完賽預估系統（公開分享版）", pushed_at: "2026-12-17T10:39:50Z", html_url: `https://github.com/${OWNER}/ironman-course-predictor`, has_pages: true },
         { name: "climate-transition-case-simulator", description: "氣候轉型財務個案互動模擬器", pushed_at: "2026-10-04T01:20:09Z", html_url: `https://github.com/${OWNER}/climate-transition-case-simulator`, has_pages: true },
         { name: "US-Tourism-CO2-Wavelet", description: "📝 早期構想草稿留存（2026/02 僅上傳 2 份 R 程式碼 PDF，尚未進入正式實證執行）", pushed_at: "2026-02-13T04:16:11Z", html_url: `https://github.com/${OWNER}/US-Tourism-CO2-Wavelet`, has_pages: false }
       ];
@@ -1213,6 +1214,7 @@
           comms: "即時監控三鐵儀表板、Master Portal 與旅遊收藏之最新建置結果",
           owns: [
             "tp-ironman-dashboard：daily_update.yml (19:50) + deploy-pages.yml",
+            "ironman-course-predictor：deploy-pages.yml（公開版三鐵預估自動部署）",
             "master-portal：pages-build-deployment",
             "travel-collection：pages-build-deployment"
           ],
@@ -1732,7 +1734,7 @@
       function getFriendlyRepoShort(name) {
         const map = {
           "tp-ironman-dashboard": "🏊 鐵人儀表板",
-          "ironman-course-predictor": "🗺️ PACE ATLAS",
+          "ironman-course-predictor": "⏱️ AI 賽道預估",
           "master-portal": "🏛️ Master Portal",
           "travel-collection": "✈️ 旅遊收藏",
           "hanoi-travel-guide": "🇻🇳 河內跨年指南",
